@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: b25d107f522d4508b4aa8784397bdad9
+timeCreated: 1740489083
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/Gpu/HeightMapModifier.cs
+  uploadId: 1020574

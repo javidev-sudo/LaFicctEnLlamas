@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: 1a536ccadf119c54098afaf0748497a1
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Ui/Drawers/BiomeDrawer.cs
+  uploadId: 1020574

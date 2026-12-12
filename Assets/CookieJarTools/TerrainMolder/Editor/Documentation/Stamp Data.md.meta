@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 5e190faa287623044814303577a3ec48
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Documentation/Stamp Data.md
+  uploadId: 1020574

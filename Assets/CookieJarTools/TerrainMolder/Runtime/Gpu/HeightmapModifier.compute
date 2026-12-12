@@ -1,0 +1,560 @@
+﻿// HeightmapModifier.compute
+//
+// Split into two kernels so unchanged stamps can be re-applied cheaply when an
+// earlier stamp in the stack is edited:
+//  - heightmap_contribution: computes the stamp's own height field (texture sample
+//    or mesh raycast, masks, curves) into _StampContributionRW. Expensive; only
+//    runs when the stamp itself changes.
+//  - heightmap_composite: blends a cached contribution into the terrain heightmap
+//    and writes the splatmap blend values. Cheap; runs for every stamp that sits
+//    above the edited one in the stack.
+#pragma kernel heightmap_contribution
+#pragma kernel heightmap_composite
+
+struct Keyframe {
+	float time;
+	float value;
+	float inTangent;
+	float outTangent;
+};
+
+StructuredBuffer<Keyframe> _KeyframeBuffer;
+int _CurveCount;
+int _KeyframeCounts[256];
+
+RWStructuredBuffer<float> _SplatmapBlendValues;
+RWTexture2D<float> _TerrainHeightmap;
+Texture2D<float> _StampTexture;
+
+RWTexture2D<float4> _StampContributionRW; // contribution output: r = stamp height, g = blend value
+Texture2D<float4> _StampContribution;     // composite input (same texture, read-only)
+
+StructuredBuffer<float3> _MeshVertices;
+StructuredBuffer<uint> _MeshIndices;
+uint _TriangleCount;
+matrix _MeshInverseTransform; // world space -> mesh local space
+float3 _LocalRayDir;          // world down transformed into mesh local space
+float3 _MeshBoundsMin;        // mesh bounds in local space
+float3 _MeshBoundsMax;
+float _MeshBaseY;             // world Y of the transformed mesh's lowest point
+float _MeshHeightRange;       // world height of the transformed mesh
+
+StructuredBuffer<float3> _SplinePoints; // sampled polyline, world XZ; Y excludes the stamp's Y position
+StructuredBuffer<float> _SplineDistances; // cumulative arclength at each polyline point
+StructuredBuffer<float> _SplineScales;    // per-polyline-point width/height scale
+uint _SplinePointCount;
+float _SplineHalfWidth;  // world units: full-strength half width of the road
+float _SplineFalloff;    // world units: fade distance beyond the road edge
+uint _SplineHeightMode;  // 0 = level, 1 = additive, 2 = raise only, 3 = lower only
+uint _SplineUseTexture;  // 1 when the stamp texture is sampled along the spline
+float _SplineRepeatDistance; // world length per texture repeat along the path
+float _SplineBlendDistance;  // crossfade length between consecutive texture repeats
+float _SplineEndFade;        // fade length of the texture at both spline ends
+float _SplineTotalLength;    // total arclength of the sampled polyline
+float _SplineTextureRotation; // fixed texture rotation per repeat (radians)
+float _SplineRandomRotation;  // extra random rotation per repeat, +/- (radians)
+float _SplineRandomOffset;    // random sample-window shift per repeat (0..1)
+float _SplineEdgeSoftness;    // texture fraction over which heights ease to zero at its borders
+uint _SplineClosed;           // 1 when the spline loops back to its start
+int _SplineRepeatCount;       // repeats around a closed loop (0 for open splines)
+float _TerrainSizeY;     // world height range of the terrain
+
+uint _SplatShape;        // splat-only footprint: 0 = circle, 1 = rectangle
+float _SplatStrength;    // splat-only blend multiplier
+float _NoiseStrength;    // blend noise for splat-only and spline stamps
+float _NoiseScale;       // noise feature size in world units
+
+uint _StampType; // 0 = Texture-based, 1 = Mesh-based, 2 = Splatmap-only, 4 = Spline
+uint _WriteBlendValues; // 0 when no splatmap pass will consume the blend values
+float2 _HeightmapScale;  // world units between heightmap texels: size / (resolution - 1)
+float3 _TerrainPosition; // terrain world position
+
+float _HeightOffset; // stamp Y offset already normalised by terrain height
+float _StampYScale;
+float _InvXRelative;
+float _InvZRelative;
+float _XUnRotated;
+float _ZUnRotated;
+float _CosAngle;
+float _SinAngle;
+float _HalfTextureWidthScaled;
+float _HalfTextureHeightScaled;
+int _HeightmapResolution;
+int2 _ChunkOffset;
+uint2 _StampSize;
+uint _Additive;
+uint _XBase;
+uint _ZBase;
+uint _TextureWidth;
+uint _TextureHeight;
+uint _HalfTextureWidth;
+uint _HalfTextureHeight;
+
+StructuredBuffer<int> _MaskWidths;
+StructuredBuffer<int> _MaskHeights;
+Texture2DArray _MaskTextures;
+uint _MaskCount;
+
+float evaluate_curve(int curve_index, float t) {
+	int offset = 0;
+	for (int i = 0; i < curve_index; i++) offset += _KeyframeCounts[i];
+	int count = _KeyframeCounts[curve_index];
+	if (count == 0) return 0;
+
+	for (int j = 0; j < count - 1; j++) {
+		Keyframe k0 = _KeyframeBuffer[offset + j];
+		Keyframe k1 = _KeyframeBuffer[offset + j + 1];
+		if (t >= k0.time && t <= k1.time) {
+			float dt = k1.time - k0.time;
+			float nt = (t - k0.time) / dt;
+			float h00 = (1 + 2 * nt) * (1 - nt) * (1 - nt);
+			float h10 = nt * (1 - nt) * (1 - nt);
+			float h01 = nt * nt * (3 - 2 * nt);
+			float h11 = nt * nt * (nt - 1);
+			return h00 * k0.value + h10 * dt * k0.outTangent + h01 * k1.value + h11 * dt * k1.inTangent;
+		}
+	}
+	return _KeyframeBuffer[offset + count - 1].value;
+}
+
+float noise_hash(float2 p) {
+	p = frac(p * float2(123.34, 345.45));
+	p += dot(p, p + 34.345);
+	return frac(p.x * p.y);
+}
+
+float value_noise(float2 p) {
+	float2 i = floor(p);
+	float2 f = frac(p);
+	float2 u = f * f * (3.0 - 2.0 * f);
+	float a = noise_hash(i);
+	float b = noise_hash(i + float2(1, 0));
+	float c = noise_hash(i + float2(0, 1));
+	float d = noise_hash(i + float2(1, 1));
+	return lerp(lerp(a, b, u.x), lerp(c, d, u.x), u.y);
+}
+
+// Softly compresses the top of the height range so overshoot rounds into
+// domes instead of clipping into flat plateaus at the terrain's ceiling.
+// Identity below the knee; approaches (but never exceeds) 1 above it.
+float soft_height_limit(float height) {
+	const float knee = 0.92;
+	if (height <= knee) return max(height, 0.0);
+	float t = (height - knee) / (1.0 - knee);
+	return knee + (1.0 - knee) * (t / (1.0 + t));
+}
+
+float sample_spline_texture(float u, float v) {
+	return _StampTexture.Load(int3(
+		(int)(saturate(u) * (_TextureWidth - 1)),
+		(int)(saturate(v) * (_TextureHeight - 1)), 0)).r;
+}
+
+// Deterministic per-repeat random value in [0, 1].
+float spline_tile_hash(float tile, float seed) {
+	return noise_hash(float2(tile * 0.7311 + seed, tile * 0.2697 + seed * 1.717));
+}
+
+// Evaluates the repeated/overlapping height texture for one path candidate
+// (arclength along the path, side of the path, distance from it and the local
+// width — which varies with per-point scales).
+float evaluate_spline_texture(float along, float side, float dist, float halfWidth) {
+	float v = saturate(0.5 + (side * dist) / max(halfWidth * 2.0, 0.0001));
+
+	float period = max(_SplineRepeatDistance, 0.01);
+	float margin = clamp(_SplineBlendDistance, 0.0, period * 3.0);
+	float tileLength = period + 2.0 * margin;
+
+	int kLo = (int)ceil((along - period - margin) / period);
+	int kHi = (int)floor((along + margin) / period);
+
+	float texHeight = 0;
+	int iterations = 0;
+	for (int k = kLo; k <= kHi && iterations < 8; k++, iterations++) {
+		float tileStart = k * period - margin;
+		float2 uv = float2((along - tileStart) / tileLength, v);
+		float distToEdge = min(along - tileStart, tileStart + tileLength - along);
+		float w = margin > 0.0001 ? smoothstep(0.0, margin, distToEdge) : 1.0;
+
+		// Per-repeat variation so the texture doesn't visibly tile: a fixed
+		// rotation, a random rotation and a random shift of the sample window.
+		// On closed loops the repeat index wraps so the seam repeat matches.
+		float hashTile = (float)k;
+		if (_SplineRepeatCount > 0) {
+			int wrapped = k % _SplineRepeatCount;
+			if (wrapped < 0) wrapped += _SplineRepeatCount;
+			hashTile = (float)wrapped;
+		}
+
+		float angle = _SplineTextureRotation;
+		if (_SplineRandomRotation > 0.0001) {
+			angle += (spline_tile_hash(hashTile, 3.1) - 0.5) * 2.0 * _SplineRandomRotation;
+		}
+		if (abs(angle) > 0.0001) {
+			float2 centered = uv - 0.5;
+			float c = cos(angle);
+			float s = sin(angle);
+			uv = float2(centered.x * c - centered.y * s, centered.x * s + centered.y * c) + 0.5;
+		}
+		if (_SplineRandomOffset > 0.0001) {
+			uv += (float2(spline_tile_hash(hashTile, 7.3), spline_tile_hash(hashTile, 11.9)) - 0.5) * _SplineRandomOffset;
+		}
+
+		// Fade towards the texture's own borders (and to zero outside them) so
+		// tall features can never end in a wall at a sampling boundary — at the
+		// stamp's width edge or where rotation/offset push past the texture.
+		// The along-axis fade only applies when repeats overlap; with hard tiling
+		// it would dig a trench at every repeat boundary.
+		float border = clamp(_SplineEdgeSoftness, 0.005, 0.5);
+		float uFade = margin > 0.0001
+			? smoothstep(0.0, border, uv.x) * smoothstep(0.0, border, 1.0 - uv.x)
+			: 1.0;
+		float borderFade = uFade
+						 * smoothstep(0.0, border, uv.y) * smoothstep(0.0, border, 1.0 - uv.y);
+
+		texHeight = max(texHeight, sample_spline_texture(uv.x, uv.y) * w * borderFade);
+	}
+
+	if (_SplineEndFade > 0.0001) {
+		float endFade = saturate(min(along, _SplineTotalLength - along) / _SplineEndFade);
+		texHeight *= endFade;
+	}
+
+	return texHeight;
+}
+
+float apply_texture_masks(float u, float v, int index) {
+	int width = _MaskWidths[index];
+	int height = _MaskHeights[index];
+	int px = (int)(u * width / _TextureWidth);
+	int pz = (int)(v * height / _TextureHeight);
+	if (px < 0 || px >= width || pz < 0 || pz >= height) return 0;
+	return _MaskTextures.Load(int4(px, pz, 0, index)).a;
+}
+
+[numthreads(8, 8, 1)]
+void heightmap_contribution(uint3 id : SV_DispatchThreadID) {
+	uint globalX = id.x + _ChunkOffset.x;
+	uint globalZ = id.y + _ChunkOffset.y;
+	if (globalX >= _StampSize.x || globalZ >= _StampSize.y) return;
+
+	float relativeX = globalX - (_XUnRotated - _XBase);
+	float relativeZ = globalZ - (_ZUnRotated - _ZBase);
+	float percentX = relativeX * _InvXRelative;
+	float percentZ = relativeZ * _InvZRelative;
+
+	float textureU = percentX / 100.0 * _TextureWidth;
+	float textureV = percentZ / 100.0 * _TextureHeight;
+
+	float stampHeight = 0;
+	float blendValue = 1;
+	float splineTexHeight = 0;
+
+	if (_StampType == 0) {
+		float rotU = _HalfTextureWidth + (textureU - _HalfTextureWidth) * _CosAngle - (textureV - _HalfTextureHeight) * _SinAngle;
+		float rotV = _HalfTextureHeight + (textureU - _HalfTextureWidth) * _SinAngle + (textureV - _HalfTextureHeight) * _CosAngle;
+		stampHeight = _StampTexture.Load(int3((int)rotV, (int)rotU, 0)).r;
+	} else if (_StampType == 1) {
+		// Cast a ray straight down from just above the mesh, in mesh local space.
+		// The transform is affine, so the ray parameter t is shared between world
+		// and local space: worldHit = worldOrigin + t * (0,-1,0).
+		float worldX = (globalX + _XBase) * _HeightmapScale.x + _TerrainPosition.x;
+		float worldZ = (globalZ + _ZBase) * _HeightmapScale.y + _TerrainPosition.z;
+		float rayStartY = _MeshBaseY + _MeshHeightRange + 1.0;
+		float3 localRayOrigin = mul(_MeshInverseTransform, float4(worldX, rayStartY, worldZ, 1)).xyz;
+
+		// Slab test against the mesh bounds so texels outside the footprint skip the triangle loop.
+		float3 invDir = 1.0 / _LocalRayDir;
+		float3 t0 = (_MeshBoundsMin - 0.001 - localRayOrigin) * invDir;
+		float3 t1 = (_MeshBoundsMax + 0.001 - localRayOrigin) * invDir;
+		float3 tMin3 = min(t0, t1);
+		float3 tMax3 = max(t0, t1);
+		float tNear = max(max(tMin3.x, tMin3.y), tMin3.z);
+		float tFar = min(min(tMax3.x, tMax3.y), tMax3.z);
+
+		if (tNear <= tFar && tFar > 0) {
+			float closestT = 1e30;
+
+			for (uint i = 0; i < _TriangleCount; i++) {
+				float3 v0 = _MeshVertices[_MeshIndices[i * 3 + 0]];
+				float3 v1 = _MeshVertices[_MeshIndices[i * 3 + 1]];
+				float3 v2 = _MeshVertices[_MeshIndices[i * 3 + 2]];
+
+				float3 edge1 = v1 - v0;
+				float3 edge2 = v2 - v0;
+				float3 pvec = cross(_LocalRayDir, edge2);
+				float det = dot(edge1, pvec);
+				if (abs(det) < 1e-6) continue;
+				float invDet = 1.0 / det;
+
+				float3 tvec = localRayOrigin - v0;
+				float u = dot(tvec, pvec) * invDet;
+				if (u < 0 || u > 1) continue;
+
+				float3 qvec = cross(tvec, edge1);
+				float v = dot(_LocalRayDir, qvec) * invDet;
+				if (v < 0 || u + v > 1) continue;
+
+				float t = dot(edge2, qvec) * invDet;
+				if (t > 0 && t < closestT) {
+					closestT = t;
+				}
+			}
+
+			if (closestT < 1e30) {
+				float hitWorldY = rayStartY - closestT;
+				// Height above the mesh's lowest point in terrain-normalised units.
+				// The vertical magnification (Scale.y x terrain height) is baked into
+				// the mesh transform, so rotation reads as a genuine tilt of the
+				// apparent feature instead of renormalising the shape away.
+				stampHeight = max(0.0, (hitWorldY - _MeshBaseY) / _TerrainSizeY);
+			}
+		}
+	} else if (_StampType == 4) {
+		// Spline stamp: find the closest point on the sampled polyline and take
+		// its height; blend fades from the edge over the falloff width using the
+		// stamp's falloff curve (curve 0). When a height texture is assigned it
+		// is sampled along the path (U = arclength / repeat, V = across width)
+		// and added on top in the composite pass.
+		float worldX = (globalX + _XBase) * _HeightmapScale.x + _TerrainPosition.x;
+		float worldZ = (globalZ + _ZBase) * _HeightmapScale.y + _TerrainPosition.z;
+		float2 p = float2(worldX, worldZ);
+
+		// Pass 1: the true closest distance, which drives the footprint fade.
+		float bestDistSq = 1e30;
+		for (uint i = 0; i + 1 < _SplinePointCount; i++) {
+			float3 a = _SplinePoints[i];
+			float3 b = _SplinePoints[i + 1];
+			float2 ab = b.xz - a.xz;
+			float lenSq = dot(ab, ab);
+			float t = lenSq > 1e-8 ? saturate(dot(p - a.xz, ab) / lenSq) : 0;
+			float2 d = p - (a.xz + t * ab);
+			bestDistSq = min(bestDistSq, dot(d, d));
+		}
+
+		if (bestDistSq < 1e29) {
+			float dist = sqrt(bestDistSq);
+
+			// Pass 2: soft closest point. A hard "winning segment" makes the
+			// along-path coordinate jump across closest-segment cell boundaries;
+			// the jump grows with lateral distance and curvature, cutting walls
+			// into the texture on the inside of curves. Softmin weighting keeps
+			// every field continuous — no branch, so no seam is possible. The
+			// softness scales with the distance from the path, so the mapping
+			// stays effectively exact near the centreline.
+			float tau = bestDistSq * 0.05 + 1.0;
+			float wSum = 0;
+			float alongAvg = 0;
+			float alongCos = 0;
+			float alongSin = 0;
+			float heightAvg = 0;
+			float signedDistAvg = 0;
+			float scaleAvg = 0;
+			float loopAngleScale = 6.2831853 / max(_SplineTotalLength, 0.01);
+
+			for (uint i = 0; i + 1 < _SplinePointCount; i++) {
+				float3 a = _SplinePoints[i];
+				float3 b = _SplinePoints[i + 1];
+				float2 ab = b.xz - a.xz;
+				float lenSq = dot(ab, ab);
+				float tRaw = lenSq > 1e-8 ? dot(p - a.xz, ab) / lenSq : 0;
+				float t = saturate(tRaw);
+				float2 ap = p - a.xz;
+				float2 d = p - (a.xz + t * ab);
+				float distSq = dot(d, d);
+				float sideSign = (ab.x * ap.y - ab.y * ap.x) >= 0 ? 1.0 : -1.0;
+
+				// The path coordinates use the unclamped (gently bounded)
+				// projection: with clamping, the along-coordinate freezes across
+				// the fan at every vertex on the convex side of bends, stretching
+				// the texture into visible bands. Extrapolating lets the weighted
+				// average advance smoothly through the fans. Distances and weights
+				// still use the clamped (real) projection.
+				float tAlong = clamp(tRaw, -1.0, 2.0);
+				float segLen = sqrt(lenSq);
+				float segAlong = _SplineDistances[i] + tAlong * segLen;
+
+				float wDenom = distSq + tau;
+				float w = 1.0 / (wDenom * wDenom);
+				wSum += w;
+				if (_SplineClosed != 0) {
+					// Closed loops average the along-coordinate on a circle, so the
+					// wrap point (total -> 0) blends instead of averaging to garbage.
+					float loopAngle = segAlong * loopAngleScale;
+					alongCos += w * cos(loopAngle);
+					alongSin += w * sin(loopAngle);
+				} else {
+					alongAvg += w * segAlong;
+				}
+				heightAvg += w * lerp(a.y, b.y, tAlong);
+				signedDistAvg += w * sideSign * sqrt(distSq);
+				scaleAvg += w * lerp(_SplineScales[i], _SplineScales[i + 1], tAlong);
+			}
+
+			float along;
+			if (_SplineClosed != 0) {
+				float loopAngle = atan2(alongSin, alongCos);
+				if (loopAngle < 0) loopAngle += 6.2831853;
+				along = loopAngle / loopAngleScale;
+			} else {
+				along = alongAvg / wSum;
+			}
+			float pathHeight = heightAvg / wSum;
+			float pathScale = scaleAvg / wSum;
+			float signedDist = signedDistAvg / wSum;
+			float side = signedDist >= 0 ? 1.0 : -1.0;
+			float texDist = abs(signedDist);
+
+			// Per-point scales grow or shrink the footprint and profile locally.
+			float halfWidth = _SplineHalfWidth * pathScale;
+			float falloffDist = max(_SplineFalloff * pathScale, 0.0001);
+
+			float fade = saturate((dist - halfWidth) / falloffDist);
+			// The blend must reach zero at the falloff edge even when the user's
+			// falloff curve doesn't end at zero, or the stamp terminates in a
+			// wall along the falloff boundary. The tail term forces a smooth
+			// descent over the last quarter of the falloff.
+			blendValue = fade >= 1.0
+				? 0
+				: evaluate_curve(0, fade) * smoothstep(0.0, 0.25, 1.0 - fade);
+
+			stampHeight = pathHeight / _TerrainSizeY;
+
+			if (_SplineUseTexture != 0 && blendValue > 0) {
+				// The profile height scales with the local point scale too.
+				splineTexHeight = evaluate_spline_texture(along, side, texDist, halfWidth) * pathScale;
+			}
+		} else {
+			blendValue = 0;
+		}
+	}
+
+	// Splines compute their own blend; the mask/curve block would apply the
+	// falloff curve radially, which is wrong for a path.
+	if (_StampType != 4 && (_MaskCount > 0 || _CurveCount > 0)) {
+		blendValue = 0;
+		for (uint i = 0; i < _MaskCount; i++) {
+			float mask = apply_texture_masks(textureU, textureV, i);
+			stampHeight *= mask;
+			blendValue += mask;
+		}
+
+		float dx = relativeX - _HalfTextureWidthScaled;
+		float dz = relativeZ - _HalfTextureHeightScaled;
+
+		float dist;
+		if (_StampType == 2) {
+			// Splat-only stamps: rotation-aware, per-axis normalised footprint,
+			// as a circle/ellipse or a rectangle.
+			float rx = dx * _CosAngle + dz * _SinAngle;
+			float rz = -dx * _SinAngle + dz * _CosAngle;
+			float2 n = float2(
+				rx / max(_HalfTextureWidthScaled, 0.0001),
+				rz / max(_HalfTextureHeightScaled, 0.0001));
+			dist = _SplatShape == 1 ? max(abs(n.x), abs(n.y)) : length(n);
+		} else {
+			dist = sqrt(dx * dx + dz * dz) / _HalfTextureWidthScaled;
+		}
+
+		for (int i = 0; i < _CurveCount; i++) {
+			float curve = evaluate_curve(i, dist);
+			stampHeight *= curve;
+			blendValue += curve;
+		}
+	}
+
+	// Extra blend shaping for splat-only and spline stamps: edge noise for
+	// organic borders, and an overall strength for splat stamps.
+	if (_StampType == 2 || _StampType == 4) {
+		if (_NoiseStrength > 0.0001) {
+			float noiseWorldX = (globalX + _XBase) * _HeightmapScale.x + _TerrainPosition.x;
+			float noiseWorldZ = (globalZ + _ZBase) * _HeightmapScale.y + _TerrainPosition.z;
+			float n = value_noise(float2(noiseWorldX, noiseWorldZ) / max(_NoiseScale, 0.01));
+			blendValue = saturate(blendValue * (1.0 - _NoiseStrength * n));
+		}
+		if (_StampType == 2) {
+			blendValue *= _SplatStrength;
+		}
+	}
+
+	_StampContributionRW[int2(globalX, globalZ)] = float4(stampHeight, blendValue, splineTexHeight, 0);
+}
+
+[numthreads(8, 8, 1)]
+void heightmap_composite(uint3 id : SV_DispatchThreadID) {
+	uint globalX = id.x + _ChunkOffset.x;
+	uint globalZ = id.y + _ChunkOffset.y;
+	if (globalX >= _StampSize.x || globalZ >= _StampSize.y) return;
+
+	float4 contribution = _StampContribution[int2(globalX, globalZ)];
+	// Y scale for 2D stamps is applied here so height-only edits reuse the
+	// cached contribution. Mesh stamps bake Scale.y into the raycast transform
+	// (so rotation tilts the apparent shape) and store final heights directly.
+	float newHeight = _StampType == 1 ? contribution.r : contribution.r * _StampYScale;
+	float blendValue = contribution.g;
+
+	// Splatmap-only stamps never touch the heightmap; they just provide blend
+	// values (footprint and falloff) for the splatmap pass.
+	if (_StampType == 2) {
+		if (_WriteBlendValues != 0) {
+			_SplatmapBlendValues[globalZ * _HeightmapResolution + globalX] = clamp(blendValue, 0, 1);
+		}
+		return;
+	}
+
+	// Spline stamps shape the terrain along the path, weighted by the
+	// cross-section falloff. The stamp's Y position is the height offset, so
+	// vertical moves and mode switches reuse the cached contribution.
+	if (_StampType == 4) {
+		if (blendValue > 0.0001) {
+			float current = _TerrainHeightmap[int2(globalX, globalZ)];
+			// Path height plus the height-texture profile (scaled by the stamp's
+			// Y scale) plus the stamp's Y offset.
+			float splineHeight = contribution.r + contribution.b * _StampYScale + _HeightOffset;
+			float result;
+
+			if (_SplineHeightMode == 1) {
+				// Additive: offset the existing terrain by the spline height.
+				result = current + splineHeight * saturate(blendValue);
+			} else {
+				float target = clamp(splineHeight, 0, 1);
+				float leveled = lerp(current, target, saturate(blendValue));
+				if (_SplineHeightMode == 2) {
+					result = max(current, leveled); // raise only
+				} else if (_SplineHeightMode == 3) {
+					result = min(current, leveled); // lower only
+				} else {
+					result = leveled;               // level: carve and fill
+				}
+			}
+
+			_TerrainHeightmap[int2(globalX, globalZ)] = soft_height_limit(result);
+		} else {
+			blendValue = 0;
+		}
+		if (_WriteBlendValues != 0) {
+			_SplatmapBlendValues[globalZ * _HeightmapResolution + globalX] = clamp(blendValue, 0, 1);
+		}
+		return;
+	}
+
+	float currentHeight = _TerrainHeightmap[int2(globalX, globalZ)];
+
+	if (abs(newHeight) >= 1e-7) {
+		newHeight += _HeightOffset;
+		if (_Additive == 1) {
+			currentHeight += newHeight;
+		} else if (currentHeight < newHeight) {
+			currentHeight = newHeight;
+		} else {
+			blendValue = 0;
+		}
+		_TerrainHeightmap[int2(globalX, globalZ)] = soft_height_limit(currentHeight);
+	} else {
+		blendValue = 0;
+	}
+
+	if (_WriteBlendValues != 0) {
+		_SplatmapBlendValues[globalZ * _HeightmapResolution + globalX] = clamp(blendValue, 0, 1);
+	}
+}

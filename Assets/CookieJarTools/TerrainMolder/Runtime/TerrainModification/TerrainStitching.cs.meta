@@ -1,0 +1,9 @@
+fileFormatVersion: 2
+guid: b49ed467dd6c74a4b95a179a820fb336
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/TerrainModification/TerrainStitching.cs
+  uploadId: 1020574

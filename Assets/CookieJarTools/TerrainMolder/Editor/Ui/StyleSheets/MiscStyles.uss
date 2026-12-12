@@ -1,0 +1,23 @@
+/* Notes and warnings on the inspectors, in the same voice as the window. */
+
+.info_label {
+    margin: 4px 2px 8px 2px;
+    padding: 8px 10px;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: rgba(255, 255, 255, 0.11);
+    background-color: rgba(255, 255, 255, 0.02);
+    color: #b4b8c0;
+    white-space: normal;
+}
+
+.warning_label {
+    margin: 4px 2px 8px 2px;
+    padding: 8px 10px;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: rgba(226, 194, 117, 0.35);
+    background-color: rgba(226, 194, 117, 0.12);
+    color: #e2c275;
+    white-space: normal;
+}

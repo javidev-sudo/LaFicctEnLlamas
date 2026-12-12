@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 4582b16d4c2c6264ab6f6c11d997ed3b
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Documentation/Runtime API.md
+  uploadId: 1020574

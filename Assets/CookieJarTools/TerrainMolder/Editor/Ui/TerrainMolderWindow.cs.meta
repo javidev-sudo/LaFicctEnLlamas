@@ -1,0 +1,24 @@
+fileFormatVersion: 2
+guid: 5ad8e055822642c4a9d302dea013c18a
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_ViewDataDictionary: {instanceID: 0}
+  - heightmap: {fileID: 2800000, guid: 7070f2b203af68046adbdcbd5a830825, type: 3}
+  - terrainTexture: {fileID: 2800000, guid: 71460d034a0e2364682240d54a9e1f72, type: 3}
+  - terrainTexture2: {fileID: 2800000, guid: 4cf5da9ddb9950c43b7e87802930f74d, type: 3}
+  - heightmapComputeShader: {fileID: 7200000, guid: 99c093f03b594e4d9ee3e8f083009d87, type: 3}
+  - splatmapComputeShader: {fileID: 7200000, guid: 0d1d79d7d58d4946b9e1f2c6b95c0cd6, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Ui/TerrainMolderWindow.cs
+  uploadId: 1020574

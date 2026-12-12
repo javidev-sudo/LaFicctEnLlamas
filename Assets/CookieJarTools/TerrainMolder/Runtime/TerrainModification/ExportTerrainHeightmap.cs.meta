@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: ac859f40969b404bad72c38208869d8d
+timeCreated: 1742663043
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/TerrainModification/ExportTerrainHeightmap.cs
+  uploadId: 1020574

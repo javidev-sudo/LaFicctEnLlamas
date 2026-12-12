@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "referenceImage": "docs/references/campus-m236/05_internal_roads_map.png",
+  "satelliteReferenceImage": "docs/references/campus-m236/06_internal_roads_satellite.png",
+  "mapWidthPixels": 1198,
+  "mapHeightPixels": 842,
+  "metersPerPixel": 0.62,
+  "coordinateConvention": "worldX=(pixelX-anchorX)*metersPerPixel; worldZ=(anchorY-pixelY)*metersPerPixel",
+  "calibrationNote": "Approximate local scale is 0.62 m/px, estimated by fitting the fixed Unity M236 renderer envelope measured in the canonical scene (world X [-10.23, 10.27], Z [-9.32, 49.42]) to its footprint in the satellite reference. The protected polygon covers that projected envelope with more than 1 px of margin. The central arterial follows the mapped east-west corridor and bends north only where required to clear existing plaza, lawn, parking, roadway, and M236 geometry; keep the existing Unity M236 transform unchanged. This is an image-based local estimate, not a surveyed or georeferenced measurement.",
+  "anchor": {
+    "id": "M236_FICCT",
+    "point": { "x": 618, "y": 725 },
+    "networkRootNodeId": "west_roundabout"
+  },
+  "m236Footprint": [
+    { "x": 600, "y": 644 }, { "x": 636, "y": 644 },
+    { "x": 636, "y": 742 }, { "x": 600, "y": 742 }
+  ],
+  "groundMaterial": "CampusLandscapeGrass",
+  "roadMaterial": "CampusRoadSurface",
+  "sidewalkMaterial": "CampusPavement",
+  "campusBoundary": [
+    { "x": 0, "y": 155 },
+    { "x": 1185, "y": 155 },
+    { "x": 1100, "y": 840 },
+    { "x": 0, "y": 840 }
+  ],
+  "lagoon": {
+    "id": "ElCurichi",
+    "water": [
+      { "x": 299, "y": 486 }, { "x": 315, "y": 462 },
+      { "x": 350, "y": 450 }, { "x": 384, "y": 452 },
+      { "x": 414, "y": 466 }, { "x": 432, "y": 486 },
+      { "x": 435, "y": 507 }, { "x": 425, "y": 529 },
+      { "x": 406, "y": 547 }, { "x": 381, "y": 562 },
+      { "x": 352, "y": 570 }, { "x": 329, "y": 565 },
+      { "x": 311, "y": 550 }, { "x": 298, "y": 529 },
+      { "x": 294, "y": 506 }
+    ]
+  },
+  "additionalBuildingIds": [],
+  "nodes": [
+    { "id": "west_entry_boundary", "kind": "endpoint", "point": { "x": 220, "y": 170 } },
+    { "id": "west_border", "kind": "endpoint", "point": { "x": 10, "y": 620 } },
+    { "id": "west_roundabout", "kind": "roundabout", "point": { "x": 196, "y": 620 }, "outerRadiusPixels": 70, "innerRadiusPixels": 45 },
+    { "id": "east_roundabout", "kind": "roundabout", "point": { "x": 916, "y": 669 }, "outerRadiusPixels": 31, "innerRadiusPixels": 17 },
+    { "id": "north_roundabout", "kind": "roundabout", "point": { "x": 628, "y": 390 }, "outerRadiusPixels": 30, "innerRadiusPixels": 14 },
+    { "id": "north_east_junction", "kind": "bend", "point": { "x": 966, "y": 420 } },
+    { "id": "east_service_junction", "kind": "bend", "point": { "x": 945, "y": 500 } },
+    { "id": "service_spur_end", "kind": "endpoint", "point": { "x": 710, "y": 500 } },
+    { "id": "east_border", "kind": "endpoint", "point": { "x": 1008, "y": 702 } }
+  ],
+  "roads": [
+    {
+      "id": "west_north_south_access",
+      "fromNode": "west_entry_boundary",
+      "toNode": "west_roundabout",
+      "widthMeters": 9.0,
+      "sidewalkWidthMeters": 2.0,
+      "points": [
+        { "x": 220, "y": 170 }, { "x": 220, "y": 260 },
+        { "x": 218, "y": 350 }, { "x": 211, "y": 450 },
+        { "x": 202, "y": 520 }, { "x": 196, "y": 550 }
+      ]
+    },
+    {
+      "id": "west_roundabout_west_access",
+      "fromNode": "west_roundabout",
+      "toNode": "west_border",
+      "widthMeters": 8.5,
+      "sidewalkWidthMeters": 1.8,
+      "points": [ { "x": 126, "y": 620 }, { "x": 70, "y": 620 }, { "x": 10, "y": 620 } ]
+    },
+    {
+      "id": "central_east_west_arterial",
+      "fromNode": "west_roundabout",
+      "toNode": "east_roundabout",
+      "widthMeters": 9.0,
+      "sidewalkWidthMeters": 2.0,
+      "points": [
+        { "x": 266, "y": 620 },
+        { "x": 350, "y": 620 },
+        { "x": 450, "y": 622 },
+        { "x": 500, "y": 625 },
+        { "x": 505, "y": 624.7 },
+        { "x": 510, "y": 623.9 },
+        { "x": 515, "y": 622.7 },
+        { "x": 520, "y": 621.1 },
+        { "x": 525, "y": 619.4 },
+        { "x": 530, "y": 617.5 },
+        { "x": 535, "y": 615.6 },
+        { "x": 540, "y": 613.9 },
+        { "x": 545, "y": 612.3 },
+        { "x": 550, "y": 611.1 },
+        { "x": 555, "y": 610.3 },
+        { "x": 560, "y": 610.0 },
+        { "x": 665, "y": 610 },
+        { "x": 670, "y": 610.3 },
+        { "x": 675, "y": 611.1 },
+        { "x": 680, "y": 612.3 },
+        { "x": 685, "y": 614.0 },
+        { "x": 690, "y": 616.0 },
+        { "x": 695, "y": 618.3 },
+        { "x": 700, "y": 620.8 },
+        { "x": 705, "y": 623.4 },
+        { "x": 710, "y": 626.1 },
+        { "x": 715, "y": 628.9 },
+        { "x": 720, "y": 631.6 },
+        { "x": 725, "y": 634.2 },
+        { "x": 730, "y": 636.7 },
+        { "x": 735, "y": 639.0 },
+        { "x": 740, "y": 641.0 },
+        { "x": 745, "y": 642.7 },
+        { "x": 750, "y": 643.9 },
+        { "x": 755, "y": 644.7 },
+        { "x": 760, "y": 645.0 },
+        { "x": 830, "y": 652 },
+        { "x": 888, "y": 665 }
+      ]
+    },
+    {
+      "id": "north_roundabout_east_connector",
+      "fromNode": "north_roundabout",
+      "toNode": "north_east_junction",
+      "widthMeters": 7.0,
+      "sidewalkWidthMeters": 1.5,
+      "points": [
+        { "x": 658, "y": 390 }, { "x": 740, "y": 393 },
+        { "x": 830, "y": 397 }, { "x": 920, "y": 400 },
+        { "x": 930, "y": 400 }, { "x": 940, "y": 400 },
+        { "x": 946, "y": 400 }, { "x": 954, "y": 402 },
+        { "x": 960, "y": 406 }, { "x": 964, "y": 412 },
+        { "x": 966, "y": 420 }
+      ]
+    },
+    {
+      "id": "north_roundabout_service_spur",
+      "fromNode": "north_roundabout",
+      "toNode": "service_spur_end",
+      "widthMeters": 6.5,
+      "sidewalkWidthMeters": 1.4,
+      "points": [
+        { "x": 647, "y": 412 }, { "x": 670, "y": 440 },
+        { "x": 691, "y": 468 }, { "x": 710, "y": 500 }
+      ]
+    },
+    {
+      "id": "north_east_to_service_access",
+      "fromNode": "north_east_junction",
+      "toNode": "east_service_junction",
+      "widthMeters": 7.0,
+      "sidewalkWidthMeters": 1.5,
+      "points": [
+        { "x": 966, "y": 420 }, { "x": 966, "y": 435 },
+        { "x": 964, "y": 451 }, { "x": 959, "y": 467 },
+        { "x": 953, "y": 483 }, { "x": 945, "y": 500 }
+      ]
+    },
+    {
+      "id": "service_access_to_east_roundabout",
+      "fromNode": "east_service_junction",
+      "toNode": "east_roundabout",
+      "widthMeters": 7.0,
+      "sidewalkWidthMeters": 1.5,
+      "points": [
+        { "x": 945, "y": 500 }, { "x": 940, "y": 550 },
+        { "x": 935, "y": 610 }, { "x": 934, "y": 646 }
+      ]
+    },
+    {
+      "id": "east_roundabout_campus_exit",
+      "fromNode": "east_roundabout",
+      "toNode": "east_border",
+      "widthMeters": 7.0,
+      "sidewalkWidthMeters": 1.5,
+      "points": [
+        { "x": 946, "y": 674 }, { "x": 965, "y": 682 },
+        { "x": 986, "y": 692 }, { "x": 1008, "y": 702 }
+      ]
+    }
+  ]
+}

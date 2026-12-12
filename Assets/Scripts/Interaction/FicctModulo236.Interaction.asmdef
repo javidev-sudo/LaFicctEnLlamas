@@ -1,0 +1,19 @@
+{
+    "name": "FicctModulo236.Interaction",
+    "rootNamespace": "FicctModulo236.Interaction",
+    "references": [
+        "FicctModulo236.Architecture",
+        "Unity.Cinemachine",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

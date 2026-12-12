@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 63e83b71d17b4d6e85c7dd360e0a3952
+timeCreated: 1743330915
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Ui/SceneTerrainDataWindowHandler.cs
+  uploadId: 1020574

@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 7d77dda3b9e64fcb81eda93f52fa668a
+timeCreated: 1740746967
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Utils/RotationUtilities.cs
+  uploadId: 1020574

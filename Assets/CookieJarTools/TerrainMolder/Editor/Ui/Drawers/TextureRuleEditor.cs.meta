@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 09373ad9fe824637b4d9c155c8ad0f72
+timeCreated: 1746970305
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Ui/Drawers/TextureRuleEditor.cs
+  uploadId: 1020574

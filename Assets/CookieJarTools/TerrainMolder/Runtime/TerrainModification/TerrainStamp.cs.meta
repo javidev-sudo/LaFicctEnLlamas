@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 961474cc1a954fbf9a6a3a701697acae
+timeCreated: 1740497628
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/TerrainModification/TerrainStamp.cs
+  uploadId: 1020574

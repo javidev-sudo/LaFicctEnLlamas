@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: af525e3566284d7aa5da239b8a2a5687
+timeCreated: 1740489198
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/Gpu/GpuHelpers.cs
+  uploadId: 1020574

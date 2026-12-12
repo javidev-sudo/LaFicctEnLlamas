@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 91e06665b18f5184f807389271897a2b
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/CHANGELOG.md
+  uploadId: 1020574

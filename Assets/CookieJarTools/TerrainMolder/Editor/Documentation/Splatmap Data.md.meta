@@ -1,0 +1,14 @@
+fileFormatVersion: 2
+guid: 7bfb205d0c8a35946b8125a374f9dc47
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Documentation/Splatmap Data.md
+  uploadId: 1020574

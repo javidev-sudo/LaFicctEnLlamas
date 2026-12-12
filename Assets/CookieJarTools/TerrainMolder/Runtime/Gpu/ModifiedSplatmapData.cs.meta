@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 5a64c2b7c38546bc905aee93a73c32fb
+timeCreated: 1740497779
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/Gpu/ModifiedSplatmapData.cs
+  uploadId: 1020574

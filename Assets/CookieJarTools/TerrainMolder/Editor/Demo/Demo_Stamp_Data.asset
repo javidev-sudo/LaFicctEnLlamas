@@ -1,0 +1,426 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dedcbed72e2496eb4175ba6d0a24e65, type: 3}
+  m_Name: Demo_Stamp_Data
+  m_EditorClassIdentifier: 
+  dataVersion: 2
+  <Stamps>k__BackingField:
+  - <Name>k__BackingField: Broken Lands 01
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 2800000, guid: 5291225f0bc60a14ea5684a021e700d1, type: 3}
+    <StampMesh>k__BackingField: {fileID: 0}
+    <Position>k__BackingField: {x: 1061.8765, y: -21.409775, z: 33.724884}
+    <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
+    <Scale>k__BackingField: {x: 1.0561738, y: 0.6614281, z: 1.0561738}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <SplinePoints>k__BackingField: []
+    <SplinePointScales>k__BackingField: []
+    <SplineWidth>k__BackingField: 10
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 0
+    <SplineClosed>k__BackingField: 0
+    <SplineRepeatDistance>k__BackingField: 100
+    <SplineBlendDistance>k__BackingField: 25
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: 0
+    <SplineRandomRotation>k__BackingField: 0
+    <SplineRandomOffset>k__BackingField: 0
+    <SplineEdgeSoftness>k__BackingField: 0.08
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0
+    <NoiseScale>k__BackingField: 25
+    <StampType>k__BackingField: 0
+  - <Name>k__BackingField: Rugged Terrain Height Map
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 2800000, guid: 5e40c9141aca17a419cae3e8c6ff582c, type: 3}
+    <StampMesh>k__BackingField: {fileID: 0}
+    <Position>k__BackingField: {x: 775.06335, y: -58.503098, z: -182.20276}
+    <Rotation>k__BackingField: {x: 0, y: 42.332466, z: 0}
+    <Scale>k__BackingField: {x: 0.21764629, y: 0.40200722, z: 0.21764629}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: 
+    <SplinePoints>k__BackingField: []
+    <SplinePointScales>k__BackingField: []
+    <SplineWidth>k__BackingField: 10
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 0
+    <SplineClosed>k__BackingField: 0
+    <SplineRepeatDistance>k__BackingField: 100
+    <SplineBlendDistance>k__BackingField: 25
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: 0
+    <SplineRandomRotation>k__BackingField: 0
+    <SplineRandomOffset>k__BackingField: 0
+    <SplineEdgeSoftness>k__BackingField: 0.08
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0
+    <NoiseScale>k__BackingField: 25
+    <StampType>k__BackingField: 0
+  - <Name>k__BackingField: Spline Stamp
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 2800000, guid: fe4955c1afec3074294e7ab5d96acfb3, type: 3}
+    <StampMesh>k__BackingField: {fileID: 0}
+    <Position>k__BackingField: {x: 951.9321, y: 0, z: -13.52992}
+    <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
+    <Scale>k__BackingField: {x: 1, y: 0.3, z: 1}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <SplinePoints>k__BackingField:
+    - {x: -25.622192, y: 0, z: 352.9872}
+    - {x: -605.1482, y: 0, z: 857.3065}
+    - {x: -737.6221, y: 0, z: -673.77155}
+    - {x: 654.37, y: 0, z: -810.5272}
+    - {x: 714.02246, y: 0, z: 274.005}
+    <SplinePointScales>k__BackingField:
+    - 2
+    - 2
+    - 2
+    - 2
+    - 3.4141233
+    <SplineWidth>k__BackingField: 500
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 2
+    <SplineClosed>k__BackingField: 1
+    <SplineRepeatDistance>k__BackingField: 500
+    <SplineBlendDistance>k__BackingField: 500
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: -20
+    <SplineRandomRotation>k__BackingField: 30
+    <SplineRandomOffset>k__BackingField: 0.201
+    <SplineEdgeSoftness>k__BackingField: 0.33
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0
+    <NoiseScale>k__BackingField: 25
+    <StampType>k__BackingField: 4
+  - <Name>k__BackingField: Spline Stamp
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 0}
+    <StampMesh>k__BackingField: {fileID: 0}
+    <Position>k__BackingField: {x: 647.8092, y: 0, z: -356.76987}
+    <Rotation>k__BackingField: {x: 0, y: 0, z: 0}
+    <Scale>k__BackingField: {x: 1, y: 0.3, z: 1}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <SplinePoints>k__BackingField:
+    - {x: -6.767273, y: 91.08668, z: -418.2023}
+    - {x: 283.47998, y: 112.00013, z: -266.06796}
+    - {x: -24.23108, y: 129.71912, z: -173.4285}
+    - {x: 26.509033, y: 131.49815, z: 98.96347}
+    - {x: -250.86084, y: 88.80753, z: 162.10025}
+    - {x: -28.1297, y: 153.36055, z: 596.6354}
+    <SplinePointScales>k__BackingField:
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    - 1
+    <SplineWidth>k__BackingField: 25
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 2
+    <SplineClosed>k__BackingField: 0
+    <SplineRepeatDistance>k__BackingField: 100
+    <SplineBlendDistance>k__BackingField: 25
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: 0
+    <SplineRandomRotation>k__BackingField: 30
+    <SplineRandomOffset>k__BackingField: 0.15
+    <SplineEdgeSoftness>k__BackingField: 0.08
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0.133
+    <NoiseScale>k__BackingField: 30
+    <StampType>k__BackingField: 4
+  - <Name>k__BackingField: Capsule
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 0}
+    <StampMesh>k__BackingField: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+    <Position>k__BackingField: {x: 1064.0527, y: 7.3438873, z: 70.24809}
+    <Rotation>k__BackingField: {x: -0, y: 0, z: 4.2563176}
+    <Scale>k__BackingField: {x: 188.86937, y: 0.23003083, z: 188.86937}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <SplinePoints>k__BackingField: []
+    <SplinePointScales>k__BackingField: []
+    <SplineWidth>k__BackingField: 10
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 0
+    <SplineClosed>k__BackingField: 0
+    <SplineRepeatDistance>k__BackingField: 100
+    <SplineBlendDistance>k__BackingField: 25
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: 0
+    <SplineRandomRotation>k__BackingField: 0
+    <SplineRandomOffset>k__BackingField: 0
+    <SplineEdgeSoftness>k__BackingField: 0.08
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0
+    <NoiseScale>k__BackingField: 25
+    <StampType>k__BackingField: 1
+  - <Name>k__BackingField: Cube
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 0}
+    <StampMesh>k__BackingField: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+    <Position>k__BackingField: {x: 1137.3333, y: -69.83907, z: -44.027298}
+    <Rotation>k__BackingField: {x: 22.57048, y: 340.5812, z: 313.14676}
+    <Scale>k__BackingField: {x: 172.51402, y: 0.1759197, z: 172.51402}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <SplinePoints>k__BackingField: []
+    <SplinePointScales>k__BackingField: []
+    <SplineWidth>k__BackingField: 10
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 0
+    <SplineClosed>k__BackingField: 0
+    <SplineRepeatDistance>k__BackingField: 100
+    <SplineBlendDistance>k__BackingField: 25
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: 0
+    <SplineRandomRotation>k__BackingField: 0
+    <SplineRandomOffset>k__BackingField: 0
+    <SplineEdgeSoftness>k__BackingField: 0.08
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0
+    <NoiseScale>k__BackingField: 25
+    <StampType>k__BackingField: 1
+  - <Name>k__BackingField: Capsule
+    <Enabled>k__BackingField: 1
+    <StampTexture>k__BackingField: {fileID: 0}
+    <StampMesh>k__BackingField: {fileID: 10208, guid: 0000000000000000e000000000000000, type: 0}
+    <Position>k__BackingField: {x: 1011.9999, y: -87.761444, z: -57.200108}
+    <Rotation>k__BackingField: {x: -0, y: 0, z: 48.814575}
+    <Scale>k__BackingField: {x: 148.70139, y: 0.340413, z: 148.70139}
+    <Additive>k__BackingField: 0
+    <Mask>k__BackingField: {fileID: 0}
+    <MaskCurve>k__BackingField:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    <TextureRules>k__BackingField: []
+    <BiomeId>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <SplinePoints>k__BackingField: []
+    <SplinePointScales>k__BackingField: []
+    <SplineWidth>k__BackingField: 10
+    <SplineFalloff>k__BackingField: 10
+    <SplineHeightMode>k__BackingField: 0
+    <SplineClosed>k__BackingField: 0
+    <SplineRepeatDistance>k__BackingField: 100
+    <SplineBlendDistance>k__BackingField: 25
+    <SplineEndFade>k__BackingField: 25
+    <SplineTextureRotation>k__BackingField: 0
+    <SplineRandomRotation>k__BackingField: 0
+    <SplineRandomOffset>k__BackingField: 0
+    <SplineEdgeSoftness>k__BackingField: 0.08
+    <SplatShape>k__BackingField: 0
+    <Strength>k__BackingField: 1
+    <NoiseStrength>k__BackingField: 0
+    <NoiseScale>k__BackingField: 25
+    <StampType>k__BackingField: 1
+  <TerrainLayerData>k__BackingField:
+    <TerrainLayers>k__BackingField:
+    - <Name>k__BackingField: sandy_gravel_diff_4k
+      <DiffuseTexture>k__BackingField: {fileID: 2800000, guid: fef606ab0266edd4a80813e930b5ec8f, type: 3}
+      <NormalMapTexture>k__BackingField: {fileID: 0}
+      <MaskMapTexture>k__BackingField: {fileID: 0}
+      <Specular>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      <Metallic>k__BackingField: 0
+      <Smoothness>k__BackingField: 0
+    - <Name>k__BackingField: rocky_terrain_diff_4k
+      <DiffuseTexture>k__BackingField: {fileID: 2800000, guid: a5e2a3b850a8a39429e3e10d7dd75652, type: 3}
+      <NormalMapTexture>k__BackingField: {fileID: 0}
+      <MaskMapTexture>k__BackingField: {fileID: 0}
+      <Specular>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      <Metallic>k__BackingField: 0
+      <Smoothness>k__BackingField: 0
+    - <Name>k__BackingField: coast_sand_rocks_diff_4k
+      <DiffuseTexture>k__BackingField: {fileID: 2800000, guid: 5398ec746ef53c24f9ec858da344e993, type: 3}
+      <NormalMapTexture>k__BackingField: {fileID: 0}
+      <MaskMapTexture>k__BackingField: {fileID: 0}
+      <Specular>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      <Metallic>k__BackingField: 0
+      <Smoothness>k__BackingField: 0
+    - <Name>k__BackingField: rock_face_diff_4k
+      <DiffuseTexture>k__BackingField: {fileID: 2800000, guid: 80913df591149f045887ef1293d27dbf, type: 3}
+      <NormalMapTexture>k__BackingField: {fileID: 0}
+      <MaskMapTexture>k__BackingField: {fileID: 0}
+      <Specular>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      <Metallic>k__BackingField: 0
+      <Smoothness>k__BackingField: 0
+    - <Name>k__BackingField: snow_diff_4k
+      <DiffuseTexture>k__BackingField: {fileID: 2800000, guid: 29be5f8a811e47a48b770eaf87d68b1a, type: 3}
+      <NormalMapTexture>k__BackingField: {fileID: 0}
+      <MaskMapTexture>k__BackingField: {fileID: 0}
+      <Specular>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      <Metallic>k__BackingField: 0
+      <Smoothness>k__BackingField: 0
+  <Biomes>k__BackingField:
+  - <Name>k__BackingField: forest
+    <Id>k__BackingField: b0d1e5ee89ee47f197b2b1ab39cf4eaa
+    <TextureRules>k__BackingField:
+    - <Channel>k__BackingField: 0
+      <MinHeight>k__BackingField: 0
+      <MaxHeight>k__BackingField: 20
+      <BlendMode>k__BackingField: 1
+      <TextureBlendMask>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 0
+      <MinAngle>k__BackingField: 0
+      <MaxAngle>k__BackingField: 45
+    - <Channel>k__BackingField: 1
+      <MinHeight>k__BackingField: 20
+      <MaxHeight>k__BackingField: 80
+      <BlendMode>k__BackingField: 1
+      <TextureBlendMask>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 4
+      <MinAngle>k__BackingField: 0
+      <MaxAngle>k__BackingField: 40
+    - <Channel>k__BackingField: 2
+      <MinHeight>k__BackingField: 20
+      <MaxHeight>k__BackingField: 80
+      <BlendMode>k__BackingField: 1
+      <TextureBlendMask>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 4
+      <MinAngle>k__BackingField: 40
+      <MaxAngle>k__BackingField: 45
+    - <Channel>k__BackingField: 3
+      <MinHeight>k__BackingField: 0
+      <MaxHeight>k__BackingField: 600
+      <BlendMode>k__BackingField: 1
+      <TextureBlendMask>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 4
+      <MinAngle>k__BackingField: 45
+      <MaxAngle>k__BackingField: 180
+    - <Channel>k__BackingField: 4
+      <MinHeight>k__BackingField: 80
+      <MaxHeight>k__BackingField: 600
+      <BlendMode>k__BackingField: 1
+      <TextureBlendMask>k__BackingField:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 0
+        m_PostInfinity: 0
+        m_RotationOrder: 4
+      <MinAngle>k__BackingField: 0
+      <MaxAngle>k__BackingField: 45
+  <BaseHeight>k__BackingField: 0
+  <TerrainYPosition>k__BackingField: 0
+  <ManageTerrainYPosition>k__BackingField: 1
+  <LiveStampUpdates>k__BackingField: 0
+  <LiveFieldUpdates>k__BackingField: 0
+  <LiveUpdateIntervalMs>k__BackingField: 250

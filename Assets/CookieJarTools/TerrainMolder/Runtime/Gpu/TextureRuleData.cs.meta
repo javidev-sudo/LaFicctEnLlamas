@@ -1,0 +1,10 @@
+﻿fileFormatVersion: 2
+guid: 2732d5ca9113452a87d7d64874cb545c
+timeCreated: 1740489494
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Runtime/Gpu/TextureRuleData.cs
+  uploadId: 1020574

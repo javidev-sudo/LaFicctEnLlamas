@@ -1,0 +1,27 @@
+{
+    "name": "FicctModulo236.Editor",
+    "rootNamespace": "FicctModulo236.Editor",
+    "references": [
+        "AbstractOcclusion.WebGpuWater",
+        "AbstractOcclusion.WebGpuWater.Editor",
+        "FicctModulo236.Architecture",
+        "FicctModulo236.Interaction",
+        "Unity.Cinemachine",
+        "Unity.InputSystem",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.StarterAssets",
+        "Unity.TextMeshPro"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

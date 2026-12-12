@@ -1,0 +1,850 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f3f29661da945289ac8a1f28ad475f2, type: 3}
+  m_Name: CampusAssetCatalog
+  m_EditorClassIdentifier: FicctModulo236.Architecture::FicctModulo236.Architecture.CampusAssetCatalog
+  entries:
+  - assetId: quaternius.ultimate-house-interior.bathroom-sink
+    prefab: {fileID: 1364816059497313276, guid: 6ffe929042756816984c1fca01b626e6, type: 3}
+    category: 3
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 5c845efc13e012e19c45406440058172fb41c54940ca30c0f528764342de52e6
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 'Models by Quaternius; CC0-1.0. Source: https://quaternius.com/packs/ultimatehomeinterior.html'
+    nominalDimensionsMeters: {x: 0.69474965, y: 0.7234151, z: 0.4076319}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.36170754, z: 0}
+      m_Extent: {x: 0.34737483, y: 0.36170754, z: 0.20381595}
+    wrapperOffset: {x: -0, y: -0.07525498, z: -0.051999733}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.95, y: 1.05}
+    zoneIds:
+    - bathroom
+    materialProfileId: QuaterniusBathroomFixtures
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.bathroom-toilet
+    prefab: {fileID: 4604229601795202816, guid: 98c323366eebd0e05b6feff7a8b7e680, type: 3}
+    category: 3
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 2bcd3d5e4543b904becbbadca78c50c134e0f4a87f85a6182e8e64519f60aac5
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 'Models by Quaternius; CC0-1.0. Source: https://quaternius.com/packs/ultimatehomeinterior.html'
+    nominalDimensionsMeters: {x: 0.5983343, y: 0.9503364, z: 0.84570104}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.4751682, z: 0}
+      m_Extent: {x: 0.29916716, y: 0.4751682, z: 0.42285052}
+    wrapperOffset: {x: -0, y: 0.006554693, z: 0.026911272}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.95, y: 1.05}
+    zoneIds:
+    - bathroom
+    materialProfileId: QuaterniusBathroomFixtures
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.library-bookshelf
+    prefab: {fileID: 1537523738248869379, guid: 68b9f2bb8cfd1cf70a5b4442383e9a43, type: 3}
+    category: 0
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 6125bb56f3cb545d82498af9bc3f72d7b98a53b0360b327b99275ea0ce8c0bca
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 1.16, y: 2.22, z: 0.38}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 1.11, z: 0}
+      m_Extent: {x: 0.58, y: 1.11, z: 0.19}
+    wrapperOffset: {x: 0, y: 0.0117583, z: 0}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.95, y: 1.05}
+    zoneIds:
+    - library
+    materialProfileId: DarkMetal
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.bathroom-mirror1
+    prefab: {fileID: 6569033223510016945, guid: 67a9c258fecfb5a7a98319e7972c71eb, type: 3}
+    category: 3
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: eb97bf073be126f337ebf13835107ac9b9a31aeba037a60c45d63e42272a18a7
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 'Models by Quaternius; CC0-1.0. Source: https://quaternius.com/packs/ultimatehomeinterior.html'
+    nominalDimensionsMeters: {x: 0.32403952, y: 0.46483332, z: 0.05098518}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.16201976, y: 0.23241666, z: 0.02549259}
+    wrapperOffset: {x: -0, y: 0.000101175894, z: -0.0055106976}
+    anchor: 4
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 01000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.95, y: 1.05}
+    zoneIds:
+    - bathroom
+    materialProfileId: QuaterniusBathroomFixtures
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.bathroom-toiletpaper
+    prefab: {fileID: 3317978840804984521, guid: 4c03f980684449fca9fed68ca570ba9a, type: 3}
+    category: 3
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 84038ff2a0743816ba28a831c8ea03a1f77d1af67cf8b6206a119f076b44655b
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 'Models by Quaternius; CC0-1.0. Source: https://quaternius.com/packs/ultimatehomeinterior.html'
+    nominalDimensionsMeters: {x: 0.14997056, y: 0.1722035, z: 0.08743829}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0.07498528, y: 0.08610175, z: 0.043719146}
+    wrapperOffset: {x: -0.007902732, y: -0.036967043, z: 0.0000000044068154}
+    anchor: 4
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 01000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.95, y: 1.05}
+    zoneIds:
+    - bathroom
+    materialProfileId: QuaterniusBathroomFixtures
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.houseplant-6
+    prefab: {fileID: 6619353387510695888, guid: d3436475ad9cd9996849821d2b264fbc, type: 3}
+    category: 4
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 8ae6238920b53bd04df4cfa39f58c9e1bd8ac712020db335fec4d616aafa7f75
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 'Models by Quaternius; CC0-1.0. Source: https://quaternius.com/packs/ultimatehomeinterior.html'
+    nominalDimensionsMeters: {x: 1.0398852, y: 0.95860815, z: 1.050104}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.47930408, z: 0}
+      m_Extent: {x: 0.5199426, y: 0.47930408, z: 0.525052}
+    wrapperOffset: {x: 0.045102812, y: -0.0014194548, z: 0.045944918}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 05000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.85, y: 1.15}
+    zoneIds:
+    - library
+    - office
+    materialProfileId: QuaterniusIndoorPlantsPbr
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.houseplant-7
+    prefab: {fileID: 8285796896018335992, guid: 19954c136e0e49293b63066fc6d9cada, type: 3}
+    category: 4
+    styleId: quaternius-lowpoly-neutral
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 7211512ae209dcca280c0f87a867b6e07870e23c7d3f8eb855cafbfeaf488583
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 'Models by Quaternius; CC0-1.0. Source: https://quaternius.com/packs/ultimatehomeinterior.html'
+    nominalDimensionsMeters: {x: 1.1662462, y: 0.8818566, z: 1.2200592}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.4409283, z: 0}
+      m_Extent: {x: 0.5831231, y: 0.4409283, z: 0.6100296}
+    wrapperOffset: {x: 0.04513776, y: -0.0015022755, z: -0.023981223}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 05000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.85, y: 1.15}
+    zoneIds:
+    - library
+    - office
+    materialProfileId: QuaterniusIndoorPlantsPbr
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.library-chair-3
+    prefab: {fileID: 4701944306980027879, guid: 631323ee674049c32b79c5567945c60d, type: 3}
+    category: 0
+    styleId: low-poly
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: e9fadad7fb5a7eb873f615106856cd3aea700c4e0071da2a411bb5f5f88f76de
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 0.3808609, y: 0.8470193, z: 0.41875398}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.42350966, z: 0}
+      m_Extent: {x: 0.19043045, y: 0.42350966, z: 0.20937699}
+    wrapperOffset: {x: -0, y: 0.0032771528, z: 0.018946568}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - library
+    - office
+    materialProfileId: QuaterniusIndoorFurniturePbr
+    lodPolicy: 0
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.library-sofa-medium-1
+    prefab: {fileID: 1794833519576825959, guid: db311b72cf8fa124daf7e29352cee873, type: 3}
+    category: 0
+    styleId: low-poly
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 97234d176b72176d4d0dd9fd16b405f0d625b30d0910e096f91147dc65e926b5
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 1.4064, y: 0.573, z: 0.661}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.2865, z: 0}
+      m_Extent: {x: 0.7032, y: 0.2865, z: 0.3305}
+    wrapperOffset: {x: 0, y: 0.0039297, z: 0.024528}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - library
+    - office
+    materialProfileId: QuaterniusIndoorFurniturePbr
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-house-interior.library-sofa-small-1
+    prefab: {fileID: 3950804439533263323, guid: 589dfab57d7f4b110bb20fab11b2ad0a, type: 3}
+    category: 0
+    styleId: low-poly
+    sourceUrl: https://quaternius.com/packs/ultimatehomeinterior.html
+    author: Quaternius
+    sourceVersion: Ultimate House Interior Pack - June 2020
+    sourceFormat: FBX
+    sourceSha256: 5723b4ddd8d7d6801501eff40bb1989abf1c896b19f0a75a0c519acfefce8237
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 0.8656, y: 0.573, z: 0.661}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.2865, z: 0}
+      m_Extent: {x: 0.4328, y: 0.2865, z: 0.3305}
+    wrapperOffset: {x: 0, y: 0.0039297, z: 0.024528}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - library
+    - office
+    materialProfileId: QuaterniusIndoorFurniturePbr
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.ultimate-nature.bush-1
+    prefab: {fileID: 4743756634547682906, guid: 6aa0193fb128e1ac99c578e354b8b599, type: 3}
+    category: 4
+    styleId: quaternius-lowpoly
+    sourceUrl: https://quaternius.com/packs/ultimatenature.html
+    author: Quaternius
+    sourceVersion: Ultimate Nature Pack - Jun 2019
+    sourceFormat: FBX
+    sourceSha256: ef4fd15c36fd95a19aa769a15b4acde2a22bbfea4ada7144ece5fd82c2e05a0f
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 1.3284285, y: 1.2417477, z: 1.6900264}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.62087387, z: 0}
+      m_Extent: {x: 0.66421425, y: 0.62087387, z: 0.8450132}
+    wrapperOffset: {x: -0, y: 0.036264777, z: 0.000000116256956}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 0.85, y: 1.25}
+    zoneIds:
+    - campus
+    - plaza
+    materialProfileId: QuaterniusNatureSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: kenney.furniture-kit.desk
+    prefab: {fileID: 3990327484049216863, guid: 7f1ead7b95bdb571daeacaf33e49fac7, type: 3}
+    category: 0
+    styleId: kenney-lowpoly
+    sourceUrl: https://kenney.nl/assets/furniture-kit
+    author: Kenney
+    sourceVersion: Furniture Kit
+    sourceFormat: FBX
+    sourceSha256: eb09dd20820cf755394a27459ae05bceebbda016a0a9e295fe3b89fb7dc06322
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 7.3447537, y: 3.844075, z: 3.9229999}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 1.9220375, z: 0}
+      m_Extent: {x: 3.6723769, y: 1.9220375, z: 1.9614999}
+    wrapperOffset: {x: -3.572377, y: -0, z: -1.8384999}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: KenneyFurnitureSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: kenney.furniture-kit.chair-desk
+    prefab: {fileID: 1420054280908433349, guid: 0dfeea52580127ad0af381f1b46673cc, type: 3}
+    category: 0
+    styleId: kenney-lowpoly
+    sourceUrl: https://kenney.nl/assets/furniture-kit
+    author: Kenney
+    sourceVersion: Furniture Kit
+    sourceFormat: FBX
+    sourceSha256: 61015377194c58d7371e30f718f9bf04332dfa8295949ad5de49f764d3f1a1ed
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 3.3495, y: 6.076, z: 3.14299}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 3.038, z: 0}
+      m_Extent: {x: 1.67475, y: 3.038, z: 1.571495}
+    wrapperOffset: {x: -1.67475, y: -0, z: -1.571495}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: KenneyFurnitureSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: kenney.furniture-kit.computer-screen
+    prefab: {fileID: 2341625743920618690, guid: f8bc43aad9b2a2cb3abb293486d9ddc6, type: 3}
+    category: 0
+    styleId: kenney-lowpoly
+    sourceUrl: https://kenney.nl/assets/furniture-kit
+    author: Kenney
+    sourceVersion: Furniture Kit
+    sourceFormat: FBX
+    sourceSha256: e8a9d52795ce8f7e22e48f10569cebf55aca8b81fef78bd811ba8b4e4b90adfc
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 3.92688, y: 2.942852, z: 1.04004}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 1.471426, z: 0}
+      m_Extent: {x: 1.96344, y: 1.471426, z: 0.52002}
+    wrapperOffset: {x: -1.96344, y: -0, z: -0.52002}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: KenneyFurnitureSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: kenney.furniture-kit.computer-keyboard
+    prefab: {fileID: 5691306291916828870, guid: 31d14e3dd9e20bdc5a8b6d4cd71c6a7b, type: 3}
+    category: 0
+    styleId: kenney-lowpoly
+    sourceUrl: https://kenney.nl/assets/furniture-kit
+    author: Kenney
+    sourceVersion: Furniture Kit
+    sourceFormat: FBX
+    sourceSha256: bc8914be6f74442690180cd2218b752007ff5ff0380305a28c893c2dd5a30612
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 2.822, y: 0.27556, z: 1.18192}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.13778, z: 0}
+      m_Extent: {x: 1.411, y: 0.13778, z: 0.59096}
+    wrapperOffset: {x: -1.411, y: -0, z: -0.59096}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: KenneyFurnitureSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: kenney.furniture-kit.laptop
+    prefab: {fileID: 9106053266226211072, guid: 643560bd9d2880cfa8ac8697660cae0e, type: 3}
+    category: 0
+    styleId: kenney-lowpoly
+    sourceUrl: https://kenney.nl/assets/furniture-kit
+    author: Kenney
+    sourceVersion: Furniture Kit
+    sourceFormat: FBX
+    sourceSha256: aa9ff35be52d46833a9881803295f26700cdbf982b204aae8afe09fc94ed2f06
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 2.6399999, y: 1.6180938, z: 2.4006515}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.8090469, z: 0}
+      m_Extent: {x: 1.3199999, y: 0.8090469, z: 1.2003257}
+    wrapperOffset: {x: -1.3199999, y: -0, z: -1.2003257}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: KenneyFurnitureSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: arst.school-assets.chair
+    prefab: {fileID: 2276352307336717989, guid: b1821ddd3a8f6f1bebe52f56687d716d, type: 3}
+    category: 0
+    styleId: arst-school-lowpoly
+    sourceUrl: https://assetstore.unity.com/packages/3d/environments/school-assets-195182
+    author: A.R.S|T.
+    sourceVersion: v2
+    sourceFormat: UnityPackage
+    sourceSha256: aa9ff35be52d46833a9881803295f26700cdbf982b204aae8afe09fc94ed2f06
+    licenseId: Unity-Asset-Store-Standard
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 0.61429006, y: 1.0084144, z: 0.75704396}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.5042072, z: 0}
+      m_Extent: {x: 0.30714503, y: 0.5042072, z: 0.37852198}
+    wrapperOffset: {x: -0.5134942, y: 0.0012555122, z: 3.349871}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: ArstSchoolUrpLit
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: arst.school-assets.chair-1
+    prefab: {fileID: 4937649997447260367, guid: 5c0b4d1e397e3a7a2b077eb2d3a67887, type: 3}
+    category: 0
+    styleId: arst-school-lowpoly
+    sourceUrl: https://assetstore.unity.com/packages/3d/environments/school-assets-195182
+    author: A.R.S|T.
+    sourceVersion: v2
+    sourceFormat: UnityPackage
+    sourceSha256: aa9ff35be52d46833a9881803295f26700cdbf982b204aae8afe09fc94ed2f06
+    licenseId: Unity-Asset-Store-Standard
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 0.79681045, y: 1.0084144, z: 1.3010489}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.5042072, z: 0}
+      m_Extent: {x: 0.39840522, y: 0.5042072, z: 0.65052444}
+    wrapperOffset: {x: 0.54626906, y: 0.0012555122, z: 3.1404147}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: ArstSchoolUrpLit
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: arst.school-assets.computer-1
+    prefab: {fileID: 8782951576585986504, guid: 8ddceb785bc3318a3aab1d5264e9e083, type: 3}
+    category: 0
+    styleId: arst-school-lowpoly
+    sourceUrl: https://assetstore.unity.com/packages/3d/environments/school-assets-195182
+    author: A.R.S|T.
+    sourceVersion: v2
+    sourceFormat: UnityPackage
+    sourceSha256: aa9ff35be52d46833a9881803295f26700cdbf982b204aae8afe09fc94ed2f06
+    licenseId: Unity-Asset-Store-Standard
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 0.25571793, y: 0.40574244, z: 0.49951994}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.20287122, z: 0}
+      m_Extent: {x: 0.12785897, y: 0.20287122, z: 0.24975997}
+    wrapperOffset: {x: 1.9714466, y: -0.023031503, z: 3.3736486}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: ArstSchoolUrpLit
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: arst.school-assets.laptop
+    prefab: {fileID: 4798192184632292411, guid: d7c77d0fac41201c6b076109993ab08b, type: 3}
+    category: 0
+    styleId: arst-school-lowpoly
+    sourceUrl: https://assetstore.unity.com/packages/3d/environments/school-assets-195182
+    author: A.R.S|T.
+    sourceVersion: v2
+    sourceFormat: UnityPackage
+    sourceSha256: aa9ff35be52d46833a9881803295f26700cdbf982b204aae8afe09fc94ed2f06
+    licenseId: Unity-Asset-Store-Standard
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 0.5286381, y: 0.41793233, z: 0.5737755}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.20896617, z: 0}
+      m_Extent: {x: 0.26431906, y: 0.20896617, z: 0.28688774}
+    wrapperOffset: {x: 2.8728173, y: 0.018137366, z: 4.470803}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: ArstSchoolUrpLit
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: arst.school-assets.board
+    prefab: {fileID: 8324193813697842357, guid: 9ade07936a3f439de87d8c06430ef4b0, type: 3}
+    category: 0
+    styleId: arst-school-lowpoly
+    sourceUrl: https://assetstore.unity.com/packages/3d/environments/school-assets-195182
+    author: A.R.S|T.
+    sourceVersion: v2
+    sourceFormat: UnityPackage
+    sourceSha256: aa9ff35be52d46833a9881803295f26700cdbf982b204aae8afe09fc94ed2f06
+    licenseId: Unity-Asset-Store-Standard
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 7.4307737, y: 2.4514089, z: 0.3611204}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 1.2257044, z: 0}
+      m_Extent: {x: 3.7153869, y: 1.2257044, z: 0.1805602}
+    wrapperOffset: {x: 4.2, y: 0.0038821697, z: 6.442705}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - classroom
+    - computer_lab
+    - office
+    materialProfileId: ArstSchoolUrpLit
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.universal-characters.male
+    prefab: {fileID: 3699115010541854794, guid: 90ffc8324a5d634c6981b9c901398764, type: 3}
+    category: 8
+    styleId: quaternius-universal-characters
+    sourceUrl: https://quaternius.com/packs/ultimateanimatedcharacter.html
+    author: Quaternius
+    sourceVersion: 'Universal Base Characters [Standard]'
+    sourceFormat: FBX
+    sourceSha256: 79344418d754a59730b79d1874752e9592143db34abe8adf138fa9a92a4768e9
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 1.8597444, y: 1.9155802, z: 0.44077033}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.9577901, z: 0}
+      m_Extent: {x: 0.9298722, y: 0.9577901, z: 0.22038516}
+    wrapperOffset: {x: 4.2, y: 0.0038821697, z: 6.442705}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - campus
+    - classroom
+    - plaza
+    materialProfileId: QuaterniusCharacterSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0
+  - assetId: quaternius.universal-characters.female
+    prefab: {fileID: 6748568422471211633, guid: 25f5e0961cb8cb7379274fa1ed3f9399, type: 3}
+    category: 8
+    styleId: quaternius-universal-characters
+    sourceUrl: https://quaternius.com/packs/ultimateanimatedcharacter.html
+    author: Quaternius
+    sourceVersion: 'Universal Base Characters [Standard]'
+    sourceFormat: FBX
+    sourceSha256: 0727e7b236eeea4115531e07aeb2bb7690c1a58155f743bbf54282944fb97ea9
+    licenseId: CC0-1.0
+    licenseUrl: https://creativecommons.org/publicdomain/zero/1.0/
+    attributionRequired: 0
+    attributionText: 
+    nominalDimensionsMeters: {x: 1.6696862, y: 1.8537368, z: 0.43530288}
+    sourceForwardAxis: {x: 0, y: 0, z: 1}
+    localBounds:
+      m_Center: {x: 0, y: 0.9268684, z: 0}
+      m_Extent: {x: 0.8348431, y: 0.9268684, z: 0.21765144}
+    wrapperOffset: {x: 4.2, y: 0.0038821697, z: 6.442705}
+    anchor: 0
+    anchorOffset: {x: 0, y: 0, z: 0}
+    allowedPlacementModes: 00000000i
+    allowedYawDegrees:
+    - 0
+    - 90
+    - 180
+    - 270
+    allowedScaleRange: {x: 1, y: 1}
+    zoneIds:
+    - campus
+    - classroom
+    - plaza
+    materialProfileId: QuaterniusCharacterSource
+    lodPolicy: 1
+    colliderPolicy: 0
+    gameplayAdapterTypeName: 
+    status: 0

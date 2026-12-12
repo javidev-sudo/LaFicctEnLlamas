@@ -1,0 +1,968 @@
+/*
+ * Terrain Molder — the house look: near-black surfaces, hairline rules, small radii, one indigo
+ * accent, Inter for anything that carries weight. The same palette as LayerCake and Pantry.
+ */
+
+:root {
+    background-color: #0d0e11;
+    color: #b4b8c0;
+    --tm-surface: #121317;
+    --tm-raised: #1a1c21;
+    --tm-sunken: #0b0c0e;
+    --tm-hairline: rgba(255, 255, 255, 0.06);
+    --tm-hairline-strong: rgba(255, 255, 255, 0.11);
+    --tm-hover: rgba(255, 255, 255, 0.035);
+    --tm-text: #edeef1;
+    --tm-label: #b4b8c0;
+    --tm-muted: #767c87;
+    --tm-accent: #5e6ad2;
+    --tm-accent-soft: rgba(94, 106, 210, 0.16);
+    --tm-accent-text: #c3c9f7;
+    --tm-warn: #e2c275;
+    --tm-warn-soft: rgba(226, 194, 117, 0.12);
+    font-size: 12px;
+}
+
+/* ---------------------------------------------------------------- Nothing chosen yet */
+
+/* A mark in a frame, a title and a sentence: what a pane says for itself when it is empty. */
+
+.tm__blank {
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    padding: 36px 24px;
+}
+
+.tm__blank-mark {
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    border-width: 1px;
+    border-radius: 12px;
+    border-color: var(--tm-hairline-strong);
+    background-color: var(--tm-surface);
+}
+
+.tm__blank-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.tm__blank-title {
+    margin-bottom: 6px;
+    font-size: 14px;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+    color: var(--tm-text);
+}
+
+.tm__blank-words {
+    max-width: 380px;
+    font-size: 12px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    color: var(--tm-muted);
+}
+
+.intro {
+    flex-shrink: 0;
+    margin-top: 32px;
+}
+
+.intro .tm__blank {
+    flex-grow: 0;
+    padding-bottom: 4px;
+}
+
+.intro__begin {
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.intro__actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 14px;
+}
+
+/* Something worth stopping for, in a strip with a mark on it. */
+
+.tm__note {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    max-width: 460px;
+    margin: 4px 16px 0 16px;
+    padding: 8px 11px;
+    border-left-width: 2px;
+    border-radius: 7px;
+    border-color: var(--tm-accent);
+    background-color: rgba(94, 106, 210, 0.1);
+}
+
+.tm__note--warn {
+    border-color: #d8a93f;
+    background-color: var(--tm-warn-soft);
+}
+
+.tm__note-mark {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.tm__note-text {
+    flex-shrink: 1;
+    white-space: normal;
+    color: var(--tm-accent-text);
+}
+
+.tm__note--warn .tm__note-text {
+    color: var(--tm-warn);
+}
+
+/* Each half rises into place as it is shown, so switching reads as a move. */
+
+.tm__panel {
+    opacity: 0;
+    translate: 0 6px;
+    transition-property: opacity, translate;
+    transition-duration: 160ms;
+}
+
+.tm__panel--in {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Controls that belong together sit together, on a raised strip of their own. */
+
+.tm__group {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 2px;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: var(--tm-hairline);
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* A small fact about what is loaded, said in a pill rather than in the title. */
+
+.tm__fact {
+    flex-shrink: 0;
+    margin: 0 0 0 8px;
+    padding: 1px 7px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--tm-label);
+    font-size: 10px;
+}
+
+.create-SceneDataAsset-button {
+    height: 28px;
+    margin: 0 6px 0 0;
+    padding: 0 16px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-accent);
+    background-color: var(--tm-accent);
+    color: #ffffff;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+    transition-property: background-color, border-color, color;
+    transition-duration: 110ms;
+}
+
+.create-SceneDataAsset-button:hover {
+    background-color: #6d78e0;
+    border-color: #6d78e0;
+    color: #ffffff;
+}
+
+.load-SceneDataAsset-button {
+    height: 28px;
+    margin: 0;
+    padding: 0 14px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-hairline-strong);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--tm-label);
+    transition-property: background-color, border-color, color;
+    transition-duration: 110ms;
+}
+
+.load-SceneDataAsset-button:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--tm-text);
+}
+
+/* Everything that can be pressed gives a little under the pointer. */
+
+Button {
+    transition-property: background-color, border-color, color, scale;
+    transition-duration: 110ms;
+}
+
+Button:active {
+    scale: 0.96;
+}
+
+/* ---------------------------------------------------------------- Header */
+
+.header__container {
+    flex-shrink: 0;
+    background-color: var(--tm-surface);
+    border-bottom-width: 1px;
+    border-bottom-color: var(--tm-hairline);
+    padding: 9px 14px 10px 14px;
+}
+
+/* A hairline between one set of controls and the next, in place of a box around each. */
+
+.header__suffix {
+    flex-shrink: 0;
+    margin: 0 0 0 6px;
+    font-size: 11px;
+    color: var(--tm-muted);
+}
+
+.tm__rule {
+    width: 1px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 0 10px;
+    background-color: var(--tm-hairline-strong);
+}
+
+.header__title__container {
+    flex-direction: row;
+    align-items: center;
+}
+
+.header__title {
+    font-size: 14px;
+    color: var(--tm-text);
+    margin: 2px 0;
+    flex-shrink: 1;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.header__spacer {
+    flex-grow: 1;
+}
+
+/* Ghost buttons: everything but the one that does the work. */
+
+.load-SceneDataAsset-header-button,
+.header__button--disabled {
+    height: 24px;
+    margin-left: 6px;
+    padding: 0 12px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-hairline-strong);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--tm-label);
+    transition-property: background-color, border-color, color;
+    transition-duration: 110ms;
+}
+
+.load-SceneDataAsset-header-button:hover,
+.header__button--disabled:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--tm-text);
+}
+
+.header__button--enabled {
+    visibility: hidden;
+}
+
+/* The one primary action in the window. */
+
+.update__button {
+    height: 24px;
+    margin-left: 6px;
+    padding: 0 13px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-accent);
+    background-color: var(--tm-accent);
+    color: #ffffff;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+    transition-property: background-color, border-color;
+    transition-duration: 110ms;
+}
+
+.update__button:hover {
+    background-color: #6d78e0;
+    border-color: #6d78e0;
+}
+
+/* ---------------------------------------------------------------- Live row */
+
+.header__content {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.header__content--last {
+    margin-top: 0;
+}
+
+.header__content__container1 {
+    flex-grow: 1;
+}
+
+.header__button--button--live {
+    height: 22px;
+    margin-right: 2px;
+    padding: 0 11px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-hairline-strong);
+    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--tm-muted);
+    font-size: 11px;
+    transition-property: background-color, border-color, color;
+    transition-duration: 110ms;
+}
+
+.header__button--button--live:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--tm-label);
+}
+
+/* On is a lit pill, not a differently coloured button. */
+
+.header__button--button--live--enabled {
+    border-color: rgba(94, 106, 210, 0.5);
+    background-color: var(--tm-accent-soft);
+    color: var(--tm-accent-text);
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.header__button--button--live--enabled:hover {
+    background-color: rgba(94, 106, 210, 0.3);
+    color: #ffffff;
+}
+
+.header__button--button--live--enabled:focus {
+    border-color: var(--tm-accent);
+}
+
+.header__live-interval-slider {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 210px;
+    margin: 0;
+}
+
+.header__live-interval-slider > .unity-base-field__label {
+    min-width: 40px;
+    margin-right: 6px;
+    font-size: 11px;
+    color: var(--tm-muted);
+}
+
+.header__live-interval-slider .unity-base-slider__tracker {
+    border-width: 0;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.header__live-interval-slider .unity-base-slider__dragger {
+    width: 10px;
+    height: 10px;
+    border-width: 0;
+    border-radius: 5px;
+    background-color: var(--tm-accent);
+}
+
+.header__live-interval-slider .unity-base-text-field__input {
+    width: 44px;
+    min-width: 44px;
+}
+
+.header__base-height-field {
+    flex-shrink: 0;
+    width: 148px;
+    margin: 0 14px 0 0;
+}
+
+.header__base-height-field > .unity-base-field__label {
+    min-width: 62px;
+    margin-right: 6px;
+    font-size: 11px;
+    color: var(--tm-muted);
+}
+
+/* An input that is a quiet box until it is wanted. */
+
+.header__container .unity-base-text-field__input,
+.header__container .unity-base-field__input {
+    height: 20px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-hairline);
+    background-color: rgba(255, 255, 255, 0.03);
+    transition-property: border-color, background-color;
+    transition-duration: 110ms;
+}
+
+.header__container .unity-base-text-field__input:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.header__container .unity-base-text-field__input:focus {
+    border-color: var(--tm-accent);
+    background-color: rgba(94, 106, 210, 0.07);
+}
+
+.sceneDataLabel {
+    width: 210px;
+    max-width: 210px;
+    color: var(--tm-muted);
+    font-size: 11px;
+}
+
+/* ---------------------------------------------------------------- Layout */
+
+.root__container {
+    flex-direction: row;
+    flex-grow: 1;
+    background-color: #0d0e11;
+    border-width: 0;
+    padding: 10px;
+}
+
+.stamp__view {
+    width: 340px;
+    min-width: 340px;
+    max-width: 340px;
+    flex-shrink: 0;
+    overflow: hidden;
+    margin-right: 10px;
+    border-width: 1px;
+    border-radius: 10px;
+    border-color: var(--tm-hairline);
+    background-color: var(--tm-surface);
+}
+
+/* What the list holds, and the one thing you can do to the list as a whole. */
+
+.stamp__list-head {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 6px 0 11px;
+    border-bottom-width: 1px;
+    border-color: var(--tm-hairline);
+    background-color: rgba(255, 255, 255, 0.015);
+}
+
+.stamp__list-title {
+    flex-grow: 1;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+    color: var(--tm-muted);
+}
+
+.stamp__editor__column {
+    flex-grow: 1;
+}
+
+.stamp__editor__container {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 120px;
+    padding: 10px;
+    border-width: 1px;
+    border-radius: 10px;
+    border-color: var(--tm-hairline);
+    background-color: var(--tm-surface);
+}
+
+.stamp__editor__container--fill {
+    flex-grow: 1;
+    max-height: none;
+}
+
+.stamp__rules__container {
+    flex-grow: 1;
+    min-height: 140px;
+    margin-top: 10px;
+    padding: 10px;
+    border-width: 1px;
+    border-radius: 10px;
+    border-color: var(--tm-hairline);
+    background-color: var(--tm-surface);
+    overflow: hidden;
+}
+
+.stamp__rules__area {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.stamp__rules__texture-field {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.stamp__rules__container ListView {
+    min-height: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* ---------------------------------------------------------------- Rows in a list */
+
+/* The row you are on wears the accent down its edge rather than only a wash of colour. */
+
+/* A reorderable list pads every row, which keeps anything flush with the edge off it. */
+
+.unity-list-view__reorderable-item__container {
+    padding: 0;
+}
+
+:root .unity-collection-view__item {
+    transition-property: background-color;
+    transition-duration: 110ms;
+}
+
+:root .unity-collection-view__item--selected .stamp__editor__drawer {
+    border-left-color: var(--tm-accent);
+}
+
+.stamp__editor__drawer {
+    flex-direction: row;
+    height: 44px;
+    align-items: center;
+    overflow: hidden;
+    padding: 4px 0 4px 6px;
+    border-left-width: 2px;
+    border-left-color: rgba(0, 0, 0, 0);
+    transition-property: border-left-color, background-color, opacity;
+    transition-duration: 140ms;
+}
+
+.stamp__editor__image {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    min-height: 34px;
+    border-width: 1px;
+    border-radius: 2px;
+    border-color: var(--tm-hairline-strong);
+}
+
+.stamp__editor__image--no-preview {
+    background-color: var(--tm-warn-soft);
+    border-color: rgba(226, 194, 117, 0.35);
+}
+
+.stamp__editor__label {
+    margin-left: 10px;
+    align-self: center;
+    -unity-text-align: middle-left;
+    color: var(--tm-text);
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+/* What sort of stamp it is, said in a pill. */
+
+.stamp__editor__type {
+    margin: 4px 0 0 10px;
+    padding: 1px 7px;
+    border-radius: 8px;
+    font-size: 10px;
+    -unity-text-align: middle-center;
+    align-self: flex-start;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.stamp__editor__type--2d {
+    background-color: var(--tm-accent-soft);
+    color: var(--tm-accent-text);
+}
+
+.stamp__editor__type--3d {
+    background-color: rgba(86, 204, 192, 0.15);
+    color: #7fd6cb;
+}
+
+.stamp__editor__type--splat {
+    background-color: rgba(226, 194, 117, 0.14);
+    color: var(--tm-warn);
+}
+
+.stamp__editor__type--assets {
+    background-color: rgba(226, 132, 196, 0.15);
+    color: #e6a3d2;
+}
+
+.stamp__editor__type--spline {
+    background-color: rgba(155, 81, 224, 0.17);
+    color: #bda0f0;
+}
+
+.stamp__editor__type--biome {
+    background-color: rgba(76, 183, 130, 0.16);
+    color: #7fd6a8;
+}
+
+.stamp__editor__enabled-toggle {
+    width: 46px;
+    flex-shrink: 0;
+    margin: -4px 0 -4px auto;
+    align-self: stretch;
+}
+
+.stamp__editor__enabled-toggle > .unity-toggle__input {
+    flex-grow: 1;
+    border-radius: 0;
+    align-items: center;
+    justify-content: center;
+    border-left-width: 1px;
+    border-color: var(--tm-hairline);
+    background-color: rgba(255, 255, 255, 0.035);
+    transition-property: background-color;
+    transition-duration: 140ms;
+}
+
+.stamp__editor__enabled-toggle:hover > .unity-toggle__input {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Green while it is going on the terrain. */
+
+.stamp__editor__enabled-toggle:checked > .unity-toggle__input {
+    background-color: rgba(76, 183, 130, 0.3);
+}
+
+.stamp__editor__enabled-toggle:checked:hover > .unity-toggle__input {
+    background-color: rgba(76, 183, 130, 0.42);
+}
+
+/* A small lamp in the middle of it, so the state is readable without reading the colour. */
+
+.stamp__editor__enabled-toggle .unity-toggle__checkmark {
+    width: 8px;
+    height: 8px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 4px;
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.22);
+    transition-property: background-color, scale;
+    transition-duration: 140ms;
+}
+
+.stamp__editor__enabled-toggle:checked .unity-toggle__checkmark {
+    background-color: #8fe0b4;
+    scale: 1.15;
+}
+
+/* A row that is off keeps its place but stops asking for attention. */
+
+.stamp__editor__drawer--disabled {
+    opacity: 0.45;
+}
+
+.object_dragging {
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: rgba(94, 106, 210, 0.55);
+    background-color: rgba(94, 106, 210, 0.08);
+}
+
+.biome__info__label {
+    color: var(--tm-muted);
+    white-space: normal;
+    margin: 4px;
+}
+
+.stamp__deselect__card {
+    height: 20px;
+    margin: 0;
+    padding: 0 9px;
+    border-width: 1px;
+    border-radius: 5px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--tm-muted);
+    font-size: 10px;
+    -unity-text-align: middle-center;
+    transition-property: background-color, border-color, color;
+    transition-duration: 110ms;
+}
+
+.stamp__deselect__card:hover {
+    background-color: var(--tm-hover);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--tm-text);
+}
+
+.stamp__ceiling__warning {
+    margin: 4px 0 8px 0;
+    padding: 7px 9px;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: rgba(226, 194, 117, 0.35);
+    background-color: var(--tm-warn-soft);
+    color: var(--tm-warn);
+    white-space: normal;
+}
+
+/* ---------------------------------------------------------------- List footers */
+
+.list_view_add_remove_footer {
+    flex-direction: row-reverse;
+    align-items: center;
+    padding: 6px;
+    border-top-width: 1px;
+    border-color: var(--tm-hairline);
+    background-color: var(--tm-surface);
+}
+
+.list_view_add_remove_footer > Button {
+    height: 22px;
+    margin: 0 0 0 6px;
+    padding: 0 12px;
+    border-width: 1px;
+    border-radius: 6px;
+    border-color: var(--tm-hairline-strong);
+    background-color: rgba(255, 255, 255, 0.03);
+    color: var(--tm-label);
+    transition-property: background-color, border-color, color;
+    transition-duration: 110ms;
+}
+
+.list_view_add_remove_footer > Button:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--tm-text);
+}
+
+.list_view_add_remove_footer > .footer__add {
+    border-color: rgba(94, 106, 210, 0.5);
+    background-color: var(--tm-accent-soft);
+    color: var(--tm-accent-text);
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.list_view_add_remove_footer > .footer__add:hover {
+    border-color: var(--tm-accent);
+    background-color: rgba(94, 106, 210, 0.3);
+    color: #ffffff;
+}
+
+.splatmap__count__label {
+    flex-grow: 1;
+    margin-left: 8px;
+    color: var(--tm-muted);
+    -unity-text-align: middle-left;
+    font-size: 11px;
+}
+
+.splatmap__count__label--full {
+    color: var(--tm-warn);
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+/* ---------------------------------------------------------------- Sections */
+
+/* A section is a small label with its fields on a card under it. */
+
+.header {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: var(--tm-muted);
+    -unity-text-align: middle-left;
+    margin: 14px 0 6px 3px;
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.tm__card {
+    flex-shrink: 0;
+    padding: 9px 11px;
+    border-width: 1px;
+    border-radius: 10px;
+    border-color: var(--tm-hairline);
+    background-color: rgba(255, 255, 255, 0.015);
+}
+
+.tm__card > .unity-base-field {
+    margin: 2px 0;
+}
+
+.separator {
+    width: 100%;
+    height: 1px;
+    background-color: var(--tm-hairline);
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.texture__rule__container {
+    margin-bottom: 6px;
+    padding: 8px;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: var(--tm-hairline);
+    background-color: var(--tm-raised);
+}
+
+/* ---------------------------------------------------------------- Tabs */
+
+/* A segmented control: the row hugs its tabs rather than stretching across. */
+
+.custom_tab_view_container {
+    flex-direction: row;
+    align-self: flex-start;
+    margin: 10px 0 2px 12px;
+    padding: 2px;
+    border-width: 1px;
+    border-radius: 8px;
+    border-color: var(--tm-hairline);
+    background-color: var(--tm-surface);
+}
+
+CustomTab {
+    flex-direction: row;
+    align-items: center;
+    height: 24px;
+    margin: 0;
+    padding: 0 13px;
+    border-width: 0;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0);
+    color: var(--tm-muted);
+    transition-property: background-color, color;
+    transition-duration: 110ms;
+}
+
+CustomTab:hover {
+    color: var(--tm-label);
+}
+
+.custom_tab__text {
+    color: var(--tm-muted);
+    transition-property: color;
+    transition-duration: 110ms;
+}
+
+CustomTab:hover .custom_tab__text {
+    color: var(--tm-label);
+}
+
+.custom_tab--active .custom_tab__text {
+    color: var(--tm-text);
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.custom_tab__count {
+    margin-left: 7px;
+    padding: 0 5px;
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.07);
+    color: var(--tm-muted);
+    font-size: 10px;
+    -unity-text-align: middle-center;
+}
+
+.custom_tab--active .custom_tab__count {
+    background-color: var(--tm-accent-soft);
+    color: var(--tm-accent-text);
+}
+
+.custom_tab--active {
+    background-color: var(--tm-raised);
+    color: var(--tm-text);
+    -unity-font-definition: resource("Fonts/Inter/Inter-SemiBold.ttf");
+}
+
+.custom_tab--active:hover {
+    background-color: var(--tm-raised);
+    color: var(--tm-text);
+}
+
+CustomTabView {
+    flex-grow: 1;
+}
+
+/* ---------------------------------------------------------------- Narrow windows */
+
+/*
+ * Docked down the side there is no room for a full list beside the stamp being edited. The list
+ * narrows first; narrower still, the two sit one above the other, and what only decorates goes.
+ */
+
+.tm--narrow .root__container {
+    padding: 8px;
+}
+
+.tm--narrow .stamp__view {
+    width: 250px;
+    min-width: 250px;
+    max-width: 250px;
+    margin-right: 8px;
+}
+
+.tm--narrow .header__container {
+    padding: 7px 9px;
+}
+
+.tm--narrow .header__live-interval-slider {
+    display: none;
+}
+
+.tm--narrow .sceneDataLabel {
+    display: none;
+}
+
+.tm--narrow .custom_tab_view_container {
+    margin-left: 9px;
+}
+
+.tm--tiny .root__container {
+    flex-direction: column;
+}
+
+.tm--tiny .stamp__view {
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: 190px;
+    min-height: 190px;
+    margin: 0 0 8px 0;
+}
+
+.tm--tiny .stamp__editor__container {
+    max-height: none;
+}
+
+.tm--tiny .header__base-height-field {
+    min-width: 0;
+}
+
+.tm--tiny .header__base-height-field > .unity-base-field__label {
+    min-width: 54px;
+}
+
+.tm--tiny CustomTab {
+    padding: 0 9px;
+}

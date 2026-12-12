@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 9675a36e31cc4f11a4005eda339fe893
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - styleSheet: {fileID: 7433441132597879392, guid: e4923c89257943f099eb80bc89215fea, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Ui/Editors/SceneTerrainStampDataEditor.cs
+  uploadId: 1020574

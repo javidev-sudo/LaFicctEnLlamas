@@ -1,0 +1,18 @@
+{
+    "name": "TerrainMolderEditor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:e6e8c235d981bbc40813c25852be7636"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

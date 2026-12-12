@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1c58bff8aaa7b874298e059e915fdc7e
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 8574412962073106934
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 314678
+  packageName: Terrain Molder
+  packageVersion: 2.2.3
+  assetPath: Assets/CookieJarTools/TerrainMolder/Editor/Demo/TerrainData/TerrainData_8ac4e016-63ae-4e26-9d21-e0001cf17f18_stamper_assets/Terrain_Layer_1.asset
+  uploadId: 1020574

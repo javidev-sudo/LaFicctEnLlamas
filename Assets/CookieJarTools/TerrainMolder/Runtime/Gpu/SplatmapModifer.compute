@@ -1,0 +1,317 @@
+﻿#pragma kernel splatmap_modification
+
+struct TextureRule
+{
+	float MinHeight;
+	float MaxHeight;
+	float MinAngle;
+	float MaxAngle;
+	uint ChannelIndex;
+	uint UseBlendMask;
+	uint UseHeightMapMask;
+	int BlendCurveIndex;
+};
+
+struct Keyframe
+{
+	float time;
+	float value;
+	float inTangent;
+	float outTangent;
+};
+
+RWTexture2D<float4> _Splatmap0;
+RWTexture2D<float4> _Splatmap1;
+RWTexture2D<float4> _Splatmap2;
+RWTexture2D<float4> _Splatmap3;
+
+RWTexture2D<float4> _AlphamapTextures;
+Texture2D<float> _TerrainHeightmap;
+
+StructuredBuffer<float> _SplatmapBlendValues;
+StructuredBuffer<TextureRule> _TextureRules;
+
+int _TextureRuleCount;
+
+StructuredBuffer<Keyframe> _KeyframeBuffer;
+int _CurveCount;
+int _KeyframeCounts[256];
+
+uint _AlphaMapWidth;
+uint _AlphaMapHeight;
+uint _AlphaMapLayers;
+uint _HeightmapResolution;
+int2 _ChunkOffset;
+uint _XBase;
+uint _ZBase;
+uint _AlphaMapXBase;
+uint _AlphaMapZBase;
+float2 _AlphaToHeightScale; // (heightmapResolution - 1) / alphamap resolution per axis
+uint2 _HeightRegionSize;    // heightmap-region size the blend/height data was written for
+float _HalfTextureWidthScaled;
+float _HalfTextureHeightScaled;
+float _XUnRotated;
+float _ZUnRotated;
+float _heightmapScaleY;
+
+float get_layer_value(int2 xy, uint layer)
+{
+	float4 tex;
+	if (layer < 4)
+	{
+		tex = _Splatmap0[xy];
+		if (layer == 0) return tex.r;
+		else if (layer == 1) return tex.g;
+		else if (layer == 2) return tex.b;
+		else if (layer == 3) return tex.a;
+	}
+	else if (layer < 8)
+	{
+		tex = _Splatmap1[xy];
+		if (layer == 4) return tex.r;
+		else if (layer == 5) return tex.g;
+		else if (layer == 6) return tex.b;
+		else if (layer == 7) return tex.a;
+	}
+	else if (layer < 12)
+	{
+		tex = _Splatmap2[xy];
+		if (layer == 8) return tex.r;
+		else if (layer == 9) return tex.g;
+		else if (layer == 10) return tex.b;
+		else if (layer == 11) return tex.a;
+	}
+	else if (layer < 16)
+	{
+		tex = _Splatmap3[xy];
+		if (layer == 12) return tex.r;
+		else if (layer == 13) return tex.g;
+		else if (layer == 14) return tex.b;
+		else if (layer == 15) return tex.a;
+	}
+	return 0;
+}
+
+void set_layer_value(int2 xy, uint layer, float value)
+{
+	float4 tex;
+	if (layer < 4)
+	{
+		tex = _Splatmap0[xy];
+		if (layer == 0) tex.r = value;
+		else if (layer == 1) tex.g = value;
+		else if (layer == 2) tex.b = value;
+		else if (layer == 3) tex.a = value;
+		_Splatmap0[xy] = tex;
+	}
+	else if (layer < 8)
+	{
+		tex = _Splatmap1[xy];
+		if (layer == 4) tex.r = value;
+		else if (layer == 5) tex.g = value;
+		else if (layer == 6) tex.b = value;
+		else if (layer == 7) tex.a = value;
+		_Splatmap1[xy] = tex;
+	}
+	else if (layer < 12)
+	{
+		tex = _Splatmap2[xy];
+		if (layer == 8) tex.r = value;
+		else if (layer == 9) tex.g = value;
+		else if (layer == 10) tex.b = value;
+		else if (layer == 11) tex.a = value;
+		_Splatmap2[xy] = tex;
+	}
+	else if (layer < 16)
+	{
+		tex = _Splatmap3[xy];
+		if (layer == 12) tex.r = value;
+		else if (layer == 13) tex.g = value;
+		else if (layer == 14) tex.b = value;
+		else if (layer == 15) tex.a = value;
+		_Splatmap3[xy] = tex;
+	}
+}
+
+int get_texture_index(uint channel_index)
+{
+	return channel_index / 4;
+}
+
+int get_rgba_index(uint channel_index)
+{
+	return channel_index % 4;
+}
+
+float evaluate_curve(int curve_index, float t)
+{
+	int keyframe_offset = 0;
+	for (int i = 0; i < curve_index; i++)
+	{
+		keyframe_offset += _KeyframeCounts[i];
+	}
+
+	int keyframe_count = _KeyframeCounts[curve_index];
+	if (keyframe_count == 0) return 0.0f;
+
+	for (int j = 0; j < keyframe_count - 1; j++)
+	{
+		Keyframe kf0 = _KeyframeBuffer[keyframe_offset + j];
+		Keyframe kf1 = _KeyframeBuffer[keyframe_offset + j + 1];
+		
+		if (t >= kf0.time && t <= kf1.time)
+		{
+			float dt = kf1.time - kf0.time;
+			float normalized_t = (t - kf0.time) / dt;
+
+			float h00 = (1 + 2 * normalized_t) * (1 - normalized_t) * (1 - normalized_t);
+			float h10 = normalized_t * (1 - normalized_t) * (1 - normalized_t);
+			float h01 = normalized_t * normalized_t * (3 - 2 * normalized_t);
+			float h11 = normalized_t * normalized_t * (normalized_t - 1);
+
+			return h00 * kf0.value + h10 * dt * kf0.outTangent + h01 * kf1.value + h11 * dt * kf1.inTangent;
+		}
+	}
+
+	return _KeyframeBuffer[keyframe_offset + keyframe_count - 1].value;
+}
+
+// Converts alphamap-region-local coordinates to heightmap-region-local
+// coordinates. The blend values and the heightmap region are written in
+// heightmap texels, whose resolution usually differs from the alphamap's;
+// clamping keeps every read inside the data that was actually written.
+int2 to_height_region(int2 xy)
+{
+	float gx = (xy.x + (int)_AlphaMapXBase + 0.5) * _AlphaToHeightScale.x;
+	float gz = (xy.y + (int)_AlphaMapZBase + 0.5) * _AlphaToHeightScale.y;
+	int hx = clamp((int)gx - (int)_XBase, 0, (int)_HeightRegionSize.x - 1);
+	int hz = clamp((int)gz - (int)_ZBase, 0, (int)_HeightRegionSize.y - 1);
+	return int2(hx, hz);
+}
+
+float GetHeightAt(int x, int y)
+{
+	int2 h = to_height_region(int2(x, y));
+	return _TerrainHeightmap[h] * _heightmapScaleY;
+}
+
+float GetBlendValue(int x, int y)
+{
+	int2 h = to_height_region(int2(x, y));
+	return _SplatmapBlendValues[h.y * _HeightmapResolution + h.x];
+}
+
+float calculate_slope_angle(int2 coord)
+{
+	int2 left = int2(max(coord.x - 1, 0), coord.y);
+	int2 right = int2(min(coord.x + 1, _AlphaMapWidth - 1), coord.y);
+	int2 down = int2(coord.x, max(coord.y - 1, 0));
+	int2 up = int2(coord.x, min(coord.y + 1, _AlphaMapHeight - 1));
+
+	float height_l = GetHeightAt(left.x, left.y);
+	float height_r = GetHeightAt(right.x, right.y);
+	float height_d = GetHeightAt(down.x, down.y);
+	float height_u = GetHeightAt(up.x, up.y);
+
+	float dx = height_r - height_l;
+	float dy = height_u - height_d;
+
+	return atan2(length(float2(dx, dy)), 2.0f) * (180.0f / 3.14159265f);
+}
+
+[numthreads(8, 8, 1)]
+void splatmap_modification(uint3 id : SV_DispatchThreadID)
+{
+	int2 xy = int2(id.x + _ChunkOffset.x, id.y + _ChunkOffset.y);
+	if (xy.x >= (int)_AlphaMapWidth || xy.y >= (int)_AlphaMapHeight) return;
+
+	// Nothing is applied here unless the stamp actually contributed a blend
+	// value; the inverted comparison also rejects NaN.
+	float blend_value = GetBlendValue(xy.x, xy.y);
+	if (!(blend_value > 0.0035f)) return;
+
+	// Snapshot the incoming weights so a texel that ends up with nothing
+	// applied can be left untouched instead of going black.
+	float4 original0 = _Splatmap0[xy];
+	float4 original1 = _Splatmap1[xy];
+	float4 original2 = _Splatmap2[xy];
+	float4 original3 = _Splatmap3[xy];
+	
+	float terrain_height = GetHeightAt(xy.x, xy.y);
+
+	float adjusted_x = xy.x - (_XUnRotated - _XBase);
+	float adjusted_y = xy.y - (_ZUnRotated - _ZBase);
+	float distance_from_center = sqrt((adjusted_x - _HalfTextureWidthScaled) * (adjusted_x - _HalfTextureWidthScaled) +
+									(adjusted_y - _HalfTextureHeightScaled) * (adjusted_y - _HalfTextureHeightScaled));
+	float normalized_distance = saturate(distance_from_center / _HalfTextureWidthScaled);
+	
+	for (int i = 0; i < _TextureRuleCount; i++)
+	{
+		TextureRule rule = _TextureRules[i];
+		uint channel_index = rule.ChannelIndex;
+
+		if (terrain_height >= rule.MinHeight && terrain_height <= rule.MaxHeight)
+		{
+			float angle = calculate_slope_angle(xy);
+			if (angle >= rule.MinAngle && angle <= rule.MaxAngle)
+			{
+				if (rule.UseHeightMapMask == 1)
+				{                    
+					for (uint j = 0; j < 16; j++)
+					{
+						float old = get_layer_value(xy, j);
+						set_layer_value(xy, j, old - blend_value);
+					}
+					set_layer_value(xy, channel_index, blend_value);
+				}
+				else if (rule.UseBlendMask == 1)
+				{
+					if (rule.BlendCurveIndex < 0) continue;
+					float curve_value = evaluate_curve(rule.BlendCurveIndex, normalized_distance);
+					if (curve_value <= 0) continue;
+	
+					for (uint j = 0; j < 16; j++)
+					{
+						float old = get_layer_value(xy, j);
+						set_layer_value(xy, j, old - curve_value);
+					}
+					set_layer_value(xy, channel_index, curve_value);
+				}
+				else
+				{
+					for (uint j = 0; j < 16; j++)
+					{
+						set_layer_value(xy, j, 0.0);
+					}
+					set_layer_value(xy, channel_index, 1.0);
+				}
+			}
+		}
+	}
+
+	float total = 0;
+	for (uint i = 0; i < 16; i++)
+	{
+		if (i >= _AlphaMapLayers) break;
+		total += get_layer_value(xy, i);
+	}
+
+	if (total > 0.0001)
+	{
+		for (uint i = 0; i < 16; i++)
+		{
+			if (i >= _AlphaMapLayers) break;
+			float v = get_layer_value(xy, i);
+			set_layer_value(xy, i, v / total);
+		}
+	}
+	else
+	{
+		// Nothing meaningful was applied at this texel; keep the original
+		// weights rather than leaving near-zero (black) values behind.
+		_Splatmap0[xy] = original0;
+		_Splatmap1[xy] = original1;
+		_Splatmap2[xy] = original2;
+		_Splatmap3[xy] = original3;
+	}
+}

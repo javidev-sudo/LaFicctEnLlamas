@@ -1,0 +1,24 @@
+{
+  "name": "com.cookiejartools.terrainmolder",
+  "version": "2.2.2",
+  "displayName": "Terrain Molder",
+  "description": "Shapes terrain with stamps: heights, splatmaps, meshes and splines, layered so each stamp can be changed or taken away again.",
+  "unity": "6000.0",
+  "license": "PolyForm-Shield-1.0.0",
+  "author": {
+    "name": "CookieJarTools",
+    "url": "https://github.com/CookieJarTools"
+  },
+  "keywords": [
+    "terrain",
+    "stamps",
+    "landscape"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CookieJarTools/TerrainMolder"
+  },
+  "documentationUrl": "https://github.com/CookieJarTools/TerrainMolder#readme",
+  "changelogUrl": "https://github.com/CookieJarTools/TerrainMolder/blob/main/CHANGELOG.md",
+  "licensesUrl": "https://github.com/CookieJarTools/TerrainMolder/blob/main/LICENSE.md"
+}
