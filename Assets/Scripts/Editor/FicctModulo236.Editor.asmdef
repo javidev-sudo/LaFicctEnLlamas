@@ -6,6 +6,8 @@
         "AbstractOcclusion.WebGpuWater.Editor",
         "FicctModulo236.Architecture",
         "FicctModulo236.Interaction",
+        "Unity.AI.Navigation",
+        "Unity.AI.Navigation.Editor",
         "Unity.Cinemachine",
         "Unity.InputSystem",
         "Unity.RenderPipelines.Core.Runtime",

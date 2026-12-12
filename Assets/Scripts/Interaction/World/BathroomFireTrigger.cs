@@ -10,6 +10,11 @@ namespace FicctModulo236.Interaction
     {
         [SerializeField] private GameObject fireRoot;
         [SerializeField] private bool triggerOnce = true;
+        [Tooltip("Off in the fire drill: entering only starts the drill event, the fire appears elsewhere (auditorium).")]
+        [SerializeField] private bool igniteLocalFire = true;
+
+        /// <summary>Raised the first time the player enters the restroom (the fire drill listens to it).</summary>
+        public static event System.Action<BathroomFireTrigger> PlayerEntered;
 
         private bool _ignited;
 
@@ -32,7 +37,14 @@ namespace FicctModulo236.Interaction
         {
             if (_ignited && triggerOnce) return;
             if (!IsPlayer(other)) return;
+            if (!igniteLocalFire)
+            {
+                _ignited = true;
+                PlayerEntered?.Invoke(this);
+                return;
+            }
             Ignite();
+            PlayerEntered?.Invoke(this);
         }
 
         [ContextMenu("Encender fuego (prueba)")]
