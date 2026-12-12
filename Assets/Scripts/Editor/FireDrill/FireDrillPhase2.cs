@@ -274,7 +274,7 @@ namespace FicctModulo236.Editor
 
         // ── Helpers ──
 
-        private static Vector3 OnNav(Vector3 p)
+        internal static Vector3 OnNav(Vector3 p)
         {
             return NavMesh.SamplePosition(p, out var hit, 3f, NavMesh.AllAreas) ? hit.position : p;
         }
@@ -319,7 +319,7 @@ namespace FicctModulo236.Editor
             return mat;
         }
 
-        private static Material SaveSignMat(string name, string text, Color bg, Color fg)
+        internal static Material SaveSignMat(string name, string text, Color bg, Color fg)
         {
             string texPath = $"{GenDir}/{name}.png";
             var gen = new SignageTextureGenerator(new Dictionary<string, Texture2D>());

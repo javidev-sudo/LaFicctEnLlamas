@@ -49,6 +49,7 @@ namespace FicctModulo236.Interaction
                 ? $"Alarma activada a los:  <b>{dm.AlarmResponseTime:0} s</b> {(dm.AlarmByPlayer ? "(por ti)" : "(automática)")}"
                 : "Alarma:  <b>no se activó</b>");
             sb.AppendLine($"Personas a salvo:  <b>{dm.SafeCount} / {dm.TotalPeople}</b>");
+            sb.AppendLine($"Personas rescatadas:  <b>{dm.RescuedCount} / {dm.RescueTotal}</b>");
             sb.AppendLine($"Misiones cumplidas:  <b>{dm.MissionsDone} / {dm.Missions.Count}</b>");
             foreach (var m in dm.Missions)
             {
@@ -58,6 +59,7 @@ namespace FicctModulo236.Interaction
             sb.AppendLine();
             if (dm.PlayerDied) sb.Append("<color=#E04848>No lograste salir del edificio.</color>");
             else if (!success) sb.Append("<color=#E0A048>Menos del 80% de las personas llegó al punto de encuentro.</color>");
+            else if (dm.RescuedCount < dm.RescueTotal) sb.Append("<color=#E0A048>Evacuación completada, pero quedaron personas sin rescatar.</color>");
             else sb.Append("<color=#5BD16A>¡Evacuación completada correctamente!</color>");
             _body.text = sb.ToString();
 
@@ -92,7 +94,7 @@ namespace FicctModulo236.Interaction
             dim.raycastTarget = true;
 
             var card = CanvasHUDBuilder.CreatePanel(canvas.transform, "Card", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(760f, 620f), FicctUITheme.DialogBackground,
+                new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(820f, 760f), FicctUITheme.DialogBackground,
                 CanvasHUDBuilder.GetRoundedPanelSprite());
             var c = card.transform;
 

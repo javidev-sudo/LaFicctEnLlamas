@@ -65,6 +65,9 @@ namespace FicctModulo236.Interaction
         public bool AlarmByPlayer => _alarmByPlayer;
         public bool PlayerDied => _playerDied;
         public FirstPersonController Player => _player;
+        /// <summary>Smoothed horizontal velocity of the player (used by people to step aside).</summary>
+        public Vector3 PlayerVelocity => _playerVelocity;
+        private Vector3 _playerVelocity, _lastPlayerPos;
         /// <summary>Seconds since the fire started (0 before it).</summary>
         public float EmergencyTime => _fireTime < 0f ? 0f : ((_endTime >= 0f ? _endTime : Time.time) - _fireTime);
         public float ElapsedTime => (_endTime >= 0f ? _endTime : Time.time) - _startTime;
@@ -100,7 +103,8 @@ namespace FicctModulo236.Interaction
         private void Start()
         {
             _startTime = Time.time;
-            _people.AddRange(FindObjectsByType<NpcPerson>(FindObjectsInactive.Exclude));
+            _people.AddRange(FindObjectsByType<NpcPerson>(FindObjectsInactive.Exclude).OrderBy(p => p.name));
+            RegisterExtraMissions();
             _player = FindAnyObjectByType<FirstPersonController>();
             if (_player != null && playerSpawn != null)
             {
@@ -116,6 +120,7 @@ namespace FicctModulo236.Interaction
 
         private void Update()
         {
+            TrackPlayerVelocity();
             switch (_phase)
             {
                 case DrillPhase.Fire:
@@ -126,10 +131,22 @@ namespace FicctModulo236.Interaction
                     CheckPlayerAtAssembly();
                     break;
                 case DrillPhase.Finishing:
-                    bool stillComing = _people.Any(p => p != null && p.State == NpcPerson.NpcState.Evacuate);
+                    bool stillComing = _people.Any(p => p != null &&
+                        (p.State == NpcPerson.NpcState.Evacuate || p.State == NpcPerson.NpcState.Following));
                     if (!stillComing || Time.time - _finishingSince >= waitForPeopleMax) EndDrill();
                     break;
             }
+        }
+
+        private void TrackPlayerVelocity()
+        {
+            if (_player == null || Time.deltaTime <= 0f) return;
+            Vector3 pos = _player.transform.position;
+            Vector3 v = (pos - _lastPlayerPos) / Time.deltaTime;
+            v.y = 0f;
+            if (v.sqrMagnitude > 100f) v = Vector3.zero; // teleports
+            _playerVelocity = Vector3.Lerp(_playerVelocity, v, 10f * Time.deltaTime);
+            _lastPlayerPos = pos;
         }
 
         // ── Flow ──
@@ -208,6 +225,23 @@ namespace FicctModulo236.Interaction
             var m = _missions.FirstOrDefault(x => x.id == id);
             if (m != null && m.state == MissionState.Pending) m.state = state;
         }
+
+        /// <summary>Missions in a fixed order: alarm, rescues, disoriented person, doors, empty room.</summary>
+        private void RegisterExtraMissions()
+        {
+            foreach (var p in _people.Where(p => p.Role == NpcPerson.RescueRole.Trapped))
+                AddMission(p.MissionId, p.MissionTitle);
+            foreach (var p in _people.Where(p => p.Role == NpcPerson.RescueRole.Disoriented))
+                AddMission(p.MissionId, p.MissionTitle);
+            foreach (var d in FindObjectsByType<DoorsClosedMission>(FindObjectsInactive.Exclude))
+                AddMission(d.MissionId, d.MissionTitle);
+            foreach (var r in FindObjectsByType<RoomClearCheck>(FindObjectsInactive.Exclude))
+                AddMission(r.MissionId, r.MissionTitle);
+        }
+
+        public int RescueTotal => _people.Count(p => p != null && p.Role == NpcPerson.RescueRole.Trapped);
+        public int RescuedCount => _people.Count(p => p != null && p.Role == NpcPerson.RescueRole.Trapped
+                                                       && p.State == NpcPerson.NpcState.Safe);
 
         public int MissionsDone => _missions.Count(m => m.state == MissionState.Done);
 

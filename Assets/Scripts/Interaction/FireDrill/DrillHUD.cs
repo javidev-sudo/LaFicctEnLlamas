@@ -74,7 +74,9 @@ namespace FicctModulo236.Interaction
                     break;
                 case DrillManager.DrillPhase.Alarm:
                     SetStatus("¡ALARMA! EVACUACIÓN", FicctUITheme.StatusDanger);
-                    _objective.text = "Objetivo: llega al punto de encuentro en la plaza";
+                    _objective.text = dm.RescuedCount < dm.RescueTotal
+                        ? "Objetivo: rescata a los heridos (marca AYUDA) y llega al punto de encuentro"
+                        : "Objetivo: llega al punto de encuentro en la plaza";
                     break;
                 case DrillManager.DrillPhase.Finishing:
                     SetStatus("EN EL PUNTO DE ENCUENTRO", FicctUITheme.StatusSuccess);
@@ -84,7 +86,7 @@ namespace FicctModulo236.Interaction
 
             float t = dm.Phase == DrillManager.DrillPhase.Normal ? dm.ElapsedTime : dm.EmergencyTime;
             _timer.text = (dm.Phase == DrillManager.DrillPhase.Normal ? "Tiempo  " : "Emergencia  ") + FormatTime(t);
-            _people.text = $"Personas a salvo: <b>{dm.SafeCount}/{dm.TotalPeople}</b>";
+            _people.text = $"A salvo: <b>{dm.SafeCount}/{dm.TotalPeople}</b>    Rescatados: <b>{dm.RescuedCount}/{dm.RescueTotal}</b>";
 
             var sb = new StringBuilder("<b>Misiones</b>");
             foreach (var m in dm.Missions)
@@ -117,7 +119,7 @@ namespace FicctModulo236.Interaction
             var root = canvas.transform;
 
             var panel = CanvasHUDBuilder.CreatePanel(root, "DrillPanel", new Vector2(1f, 1f), new Vector2(1f, 1f),
-                new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(420f, 250f), FicctUITheme.CardBackground,
+                new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(460f, 360f), FicctUITheme.CardBackground,
                 CanvasHUDBuilder.GetRoundedPanelSprite());
             var p = panel.transform;
 
