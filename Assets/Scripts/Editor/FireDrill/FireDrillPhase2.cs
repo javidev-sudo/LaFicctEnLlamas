@@ -287,7 +287,7 @@ namespace FicctModulo236.Editor
             return go.transform;
         }
 
-        private static GameObject Box(Transform parent, string name, Vector3 localPos, Vector3 size, Material mat)
+        internal static GameObject Box(Transform parent, string name, Vector3 localPos, Vector3 size, Material mat)
         {
             var b = GameObject.CreatePrimitive(PrimitiveType.Cube);
             b.name = name;
@@ -299,7 +299,7 @@ namespace FicctModulo236.Editor
             return b;
         }
 
-        private static Material SaveMat(string name, Color baseColor, Color emission)
+        internal static Material SaveMat(string name, Color baseColor, Color emission)
         {
             string path = $"{GenDir}/{name}.mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -341,7 +341,7 @@ namespace FicctModulo236.Editor
             return mat;
         }
 
-        private static void EnsureFolder(string path)
+        internal static void EnsureFolder(string path)
         {
             if (AssetDatabase.IsValidFolder(path)) return;
             string parent = Path.GetDirectoryName(path).Replace('\\', '/');

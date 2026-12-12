@@ -149,6 +149,9 @@ namespace FicctModulo236.Editor
             // ── Phase 3: rescues, disoriented person, extra missions ──
             report.Append(" ").Append(FireDrillPhase3.Install(root.transform, content));
 
+            // ── Phase 4: fire spread, windows, smoke, extinguishers ──
+            report.Append(" ").Append(FireDrillPhase4.Install(root.transform, content));
+
             Undo.CollapseUndoOperations(group);
             EditorSceneManager.MarkSceneDirty(scene);
             Selection.activeGameObject = root;

@@ -13,6 +13,11 @@ namespace FicctModulo236.Interaction
     {
         private Text _status, _timer, _people, _objective, _missions, _banner;
         private Image _statusBar;
+        private Image _smokeOverlay, _dangerVignette;
+        private RectTransform _healthFill, _chargeFill;
+        private Image _healthFillImg;
+        private Text _healthText, _chargeText, _warning;
+        private GameObject _chargeRow;
         private float _bannerUntil;
 
         private void Awake()
@@ -97,8 +102,53 @@ namespace FicctModulo236.Interaction
             }
             _missions.text = sb.ToString();
 
+            UpdateVitals(dm);
+
             float a = Time.time < _bannerUntil ? Mathf.Clamp01((_bannerUntil - Time.time) / 0.6f) : 0f;
             _banner.color = new Color(1f, 0.92f, 0.85f, a);
+        }
+
+        private void UpdateVitals(DrillManager dm)
+        {
+            var hp = dm.Health;
+            float h01 = hp != null ? hp.Health01 : 1f;
+            _healthFill.anchorMax = new Vector2(h01, 1f);
+            _healthFillImg.color = Color.Lerp(FicctUITheme.StatusDanger, FicctUITheme.StatusSuccess, Mathf.InverseLerp(0.25f, 0.8f, h01));
+            _healthText.text = $"Vida  {Mathf.CeilToInt(hp != null ? hp.Health : 100f)}";
+
+            float smoke = hp != null ? hp.SmokeDensity : 0f;
+            _smokeOverlay.color = new Color(0.22f, 0.22f, 0.24f, Mathf.SmoothStep(0f, 0.38f, smoke));
+            float danger = h01 < 0.3f ? (0.35f + 0.25f * Mathf.Sin(Time.time * 6f)) * (1f - h01 / 0.3f) + 0.25f : 0f;
+            if (hp != null && hp.InFlames) danger = Mathf.Max(danger, 0.55f);
+            _dangerVignette.color = new Color(0.9f, 0.08f, 0.05f, danger);
+
+            if (hp != null && hp.InFlames) _warning.text = "¡TE ESTÁS QUEMANDO! Aléjate del fuego";
+            else if (hp != null && smoke > 0.2f && !hp.IsCrouching) _warning.text = "¡HUMO! Agáchate (C) y sal de la zona";
+            else if (hp != null && smoke > 0.2f) _warning.text = "Avanza agachado por debajo del humo";
+            else _warning.text = string.Empty;
+
+            var tool = dm.Player != null ? dm.Player.GetComponent<FireExtinguisherTool>() : null;
+            bool showCharge = tool != null && tool.HasExtinguisher;
+            _chargeRow.SetActive(showCharge);
+            if (showCharge)
+            {
+                _chargeFill.anchorMax = new Vector2(tool.Charge01, 1f);
+                _chargeText.text = tool.IsSelected ? "Extintor  (mantén F / clic)" : "Extintor  (selecciónalo con la rueda)";
+            }
+        }
+
+        private static RectTransform Bar(Transform parent, string name, float y, Color fill, out Text label, out Image fillImg)
+        {
+            var bg = CanvasHUDBuilder.CreatePanel(parent, name, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
+                new Vector2(0f, y), new Vector2(-32f, 26f), new Color(0f, 0f, 0f, 0.55f));
+            fillImg = CanvasHUDBuilder.CreatePanel(bg.transform, "Fill", Vector2.zero, Vector2.one, new Vector2(0f, 0.5f),
+                Vector2.zero, Vector2.zero, fill);
+            var rt = fillImg.rectTransform;
+            rt.offsetMin = Vector2.zero;
+            rt.offsetMax = Vector2.zero;
+            label = CanvasHUDBuilder.CreateText(bg.transform, "Label", Vector2.zero, Vector2.one, new Vector2(10f, 0f),
+                new Vector2(-10f, 0f), 15, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+            return rt;
         }
 
         private void SetStatus(string text, Color c)
@@ -117,6 +167,23 @@ namespace FicctModulo236.Interaction
         {
             var canvas = CanvasHUDBuilder.CreateOverlayCanvas(transform, "DrillHUDCanvas", 30);
             var root = canvas.transform;
+
+            // Full-screen overlays first (behind the panels)
+            _smokeOverlay = CanvasHUDBuilder.CreatePanel(root, "SmokeOverlay", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, new Color(0.22f, 0.22f, 0.24f, 0f));
+            _dangerVignette = CanvasHUDBuilder.CreatePanel(root, "DangerVignette", Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f),
+                Vector2.zero, Vector2.zero, new Color(0.9f, 0.08f, 0.05f, 0f), CanvasHUDBuilder.GetVignetteSprite());
+            _dangerVignette.type = Image.Type.Simple;
+
+            // Vitals (bottom left): health + extinguisher charge
+            var vitals = CanvasHUDBuilder.CreatePanel(root, "Vitals", Vector2.zero, Vector2.zero, Vector2.zero,
+                new Vector2(24f, 24f), new Vector2(380f, 96f), FicctUITheme.CardBackground, CanvasHUDBuilder.GetRoundedPanelSprite());
+            _healthFill = Bar(vitals.transform, "HealthBar", 56f, FicctUITheme.StatusSuccess, out _healthText, out _healthFillImg);
+            _chargeFill = Bar(vitals.transform, "ChargeBar", 16f, new Color(0.85f, 0.85f, 0.9f), out _chargeText, out _);
+            _chargeRow = _chargeFill.parent.gameObject;
+            _chargeText.color = new Color(0.1f, 0.1f, 0.12f);
+            _warning = CanvasHUDBuilder.CreateText(root, "Warning", new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.3f),
+                Vector2.zero, Vector2.zero, 30, TextAnchor.MiddleCenter, new Color(1f, 0.75f, 0.3f), FontStyle.Bold);
 
             var panel = CanvasHUDBuilder.CreatePanel(root, "DrillPanel", new Vector2(1f, 1f), new Vector2(1f, 1f),
                 new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(460f, 360f), FicctUITheme.CardBackground,

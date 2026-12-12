@@ -285,7 +285,9 @@ namespace FicctModulo236.Interaction
                 }
                 else if (selected.ItemId == "extintor")
                 {
-                    _inventory.Notify("Extintor activado (acción de prueba sin afectar al mapa)", false);
+                    // In the fire drill, FireExtinguisherTool sprays while F is held
+                    if (GetComponent<FireExtinguisherTool>() == null)
+                        _inventory.Notify("Extintor activado (acción de prueba sin afectar al mapa)", false);
                 }
                 else if (selected.ItemId == "llaves_vehiculo")
                 {

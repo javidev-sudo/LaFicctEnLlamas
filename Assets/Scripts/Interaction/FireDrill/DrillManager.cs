@@ -49,6 +49,7 @@ namespace FicctModulo236.Interaction
         private readonly List<Mission> _missions = new List<Mission>();
         private readonly List<NpcPerson> _people = new List<NpcPerson>();
         private FirstPersonController _player;
+        private PlayerHealth _health;
         private DrillPhase _phase = DrillPhase.Normal;
         private float _startTime, _fireTime = -1f, _alarmTime = -1f, _endTime = -1f, _finishingSince;
         private bool _alarmByPlayer;
@@ -65,6 +66,7 @@ namespace FicctModulo236.Interaction
         public bool AlarmByPlayer => _alarmByPlayer;
         public bool PlayerDied => _playerDied;
         public FirstPersonController Player => _player;
+        public PlayerHealth Health => _health;
         /// <summary>Smoothed horizontal velocity of the player (used by people to step aside).</summary>
         public Vector3 PlayerVelocity => _playerVelocity;
         private Vector3 _playerVelocity, _lastPlayerPos;
@@ -106,6 +108,11 @@ namespace FicctModulo236.Interaction
             _people.AddRange(FindObjectsByType<NpcPerson>(FindObjectsInactive.Exclude).OrderBy(p => p.name));
             RegisterExtraMissions();
             _player = FindAnyObjectByType<FirstPersonController>();
+            if (_player != null)
+            {
+                if (!_player.TryGetComponent(out _health)) _health = _player.gameObject.AddComponent<PlayerHealth>();
+                if (_player.GetComponent<FireExtinguisherTool>() == null) _player.gameObject.AddComponent<FireExtinguisherTool>();
+            }
             if (_player != null && playerSpawn != null)
             {
                 _player.TeleportTo(playerSpawn.position);
@@ -159,8 +166,10 @@ namespace FicctModulo236.Interaction
             if (_phase != DrillPhase.Normal) return;
             _phase = DrillPhase.Fire;
             _fireTime = Time.time;
-            foreach (var fp in firePoints)
-                if (fp != null) StartCoroutine(IgniteLater(fp));
+            // FireSpreadManager ignites the seeds and spreads the fire; fallback if it is missing
+            if (FireSpreadManager.Instance == null)
+                foreach (var fp in firePoints)
+                    if (fp != null) StartCoroutine(IgniteLater(fp));
             FireStarted?.Invoke();
         }
 
