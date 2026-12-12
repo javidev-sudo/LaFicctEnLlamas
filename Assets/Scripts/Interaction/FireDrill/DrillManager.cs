@@ -37,6 +37,7 @@ namespace FicctModulo236.Interaction
         [SerializeField] private Transform playerSpawn;
         [SerializeField] private Transform mainExit;
         [SerializeField] private Transform emergencyExit;
+        [SerializeField] private Transform fireEscapeExit;
         [SerializeField] private AssemblyPoint assemblyPoint;
         [SerializeField] private AlarmSiren siren;
         [SerializeField] private List<DrillFirePoint> firePoints = new List<DrillFirePoint>();
@@ -58,6 +59,10 @@ namespace FicctModulo236.Interaction
         public DrillPhase Phase => _phase;
         public Transform MainExit => mainExit;
         public Transform EmergencyExit => emergencyExit;
+        /// <summary>Foot of the rear metal fire escape (floors 1–4).</summary>
+        public Transform FireEscapeExit => fireEscapeExit;
+
+        public void ConfigureFireEscape(Transform exit) => fireEscapeExit = exit;
         public AssemblyPoint Assembly => assemblyPoint;
         public IReadOnlyList<Mission> Missions => _missions;
         public IReadOnlyList<NpcPerson> People => _people;

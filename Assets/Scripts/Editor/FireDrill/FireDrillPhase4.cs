@@ -28,6 +28,7 @@ namespace FicctModulo236.Editor
             Rect.MinMaxRect(2.3f, 27.5f, 8.3f, 35.8f),    // main stair
             Rect.MinMaxRect(-1.9f, 21.5f, 2.3f, 35.8f),   // corridor + lobby in front of the stair
             Rect.MinMaxRect(-6.0f, 28.4f, -3.1f, 34.5f),  // elevator core
+            Rect.MinMaxRect(-2.0f, -16f, 8.5f, -6.5f),    // rear corridor end + metal fire escape
         };
 
         public static string Install(Transform root, Transform content)
@@ -64,6 +65,7 @@ namespace FicctModulo236.Editor
             var windows = new List<FireSpreadManager.WindowSpot>();
             foreach (var r in content.GetComponentsInChildren<Renderer>(true))
             {
+                if (!r.gameObject.activeInHierarchy) continue; // e.g. windows replaced by the fire-escape doors
                 if (r.name != "Glass" || r.transform.parent == null || r.transform.parent.name != "Window") continue;
                 var b = r.bounds;
                 int floor = Mathf.FloorToInt(b.center.y / FloorHeight);

@@ -78,6 +78,10 @@ namespace FicctModulo236.Editor
             Undo.RegisterCreatedObjectUndo(root, "Crear FireDrill");
             root.AddComponent<FireDrillBootstrap>();
 
+            // ── Rear metal fire escape (before the bake so the NavMesh includes it) ──
+            report.Append(FireEscapeBuilder.Build(root.transform, content));
+            Physics.SyncTransforms();
+
             // ── NavMesh ──
             Bounds area = WorldBounds(interior);
             if (site != null) area.Encapsulate(WorldBounds(site));
@@ -145,6 +149,7 @@ namespace FicctModulo236.Editor
 
             // ── Phase 2: drill flow ──
             report.Append(FireDrillPhase2.Install(root.transform, content, scene));
+            FireEscapeBuilder.RegisterExit(root.transform);
 
             // ── Phase 3: rescues, disoriented person, extra missions ──
             report.Append(" ").Append(FireDrillPhase3.Install(root.transform, content));

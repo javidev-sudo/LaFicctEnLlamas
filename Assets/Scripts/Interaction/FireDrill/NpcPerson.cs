@@ -245,7 +245,13 @@ namespace FicctModulo236.Interaction
             _agent.acceleration = 12f;
             _agent.stoppingDistance = 0.4f;
             _evacLeg = 0;
-            Transform exit = useEmergencyExit && dm.EmergencyExit != null ? dm.EmergencyExit : dm.MainExit;
+            Transform exit = dm.MainExit;
+            if (useEmergencyExit)
+            {
+                // Upper floors take the rear metal fire escape; the ground floor uses the rear emergency door
+                if (floor >= 1 && dm.FireEscapeExit != null) exit = dm.FireEscapeExit;
+                else if (dm.EmergencyExit != null) exit = dm.EmergencyExit;
+            }
             if (exit == null) { _evacLeg = 1; _evacTarget = dm.Assembly.RandomGatherSpot(); }
             else _evacTarget = exit.position + new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
             _agent.SetDestination(_evacTarget);
