@@ -2,6 +2,66 @@
 
 Repositorio de prueba en **Unity `6000.6.7f1`** con el modelado arquitectónico del **Módulo 236 (FICCT)** de la Universidad Autónoma Gabriel René Moreno (Santa Cruz de la Sierra, Bolivia), construido a partir de referencias fotográficas exteriores e interiores.
 
+---
+
+## Simulacro de incendio (segundo parcial)
+
+Escena: `Assets/Scenes/Modulo236_FICCT.unity` → **Play**.
+
+### Cómo se juega
+1. Empiezas en el **4to piso**. Ve a los **servicios higiénicos del 4to piso**: al entrar se declara el **incendio en el auditorio** (y luego en otros puntos del 4to y 3er piso).
+2. **Activa la alarma** con un **pulsador rojo** (`E`), hay uno en cada piso (1 a 4). Si no lo haces, suena sola a los 90 s y la misión falla.
+3. **Rescata** a los heridos (marca roja **AYUDA**, `E` para que te sigan) y **guía** a la persona desorientada (marca amarilla).
+4. Evacúa por la **escalera principal** o por la **escalera de emergencia de metal** (al fondo del pasillo, junto a los baños) hasta el **punto de encuentro** en la plaza.
+5. **45 s después de la alarma** se **derrumba la escalera principal** (3er → 2do piso): hay que usar la escalera de metal.
+6. Al llegar al punto de encuentro aparece la **pantalla de resultados** (ÉXITO / FRACASO) con **Reiniciar**.
+
+**Éxito:** llegar vivo y que al menos el 80 % de las personas esté a salvo. El recuadro **"QUÉ HACER AHORA"** (arriba al centro) indica siempre el siguiente paso.
+
+### Controles del simulacro
+| Tecla | Acción |
+|---|---|
+| `WASD` + mouse | Moverse / mirar (`Shift` correr, `Espacio` saltar) |
+| `C` o `Ctrl` | **Agacharse**: en el humo pierdes vida mucho más lento |
+| `E` | Pulsador de alarma, rescatar/guiar personas, puertas |
+| `F` | Recoger objetos (extintor) |
+| `F` mantenido o **clic izquierdo** mantenido | **Usar el extintor** (seleccionado con la rueda del mouse) |
+| Rueda del mouse / `Q` | Cambiar objeto del inventario / soltarlo |
+| `H` / `Esc` | Ayuda / liberar el cursor |
+
+### Misiones
+- Activar la alarma (pulsador rojo).
+- Rescatar a 3 heridos (auditorio del 4to piso, aula 236-31 y LAB-43).
+- Guiar a la persona desorientada (3er piso).
+- Cerrar las puertas del auditorio (el humo avanza más lento).
+- Revisar que el aula 236-32 quede vacía.
+
+### Requisitos → implementación
+| Requisito | Dónde |
+|---|---|
+| 20+ NPC con NavMesh (22 personas, velocidad y reacción variables) | `NpcPerson.cs`, `FloorWaypoints.cs`, NavMesh horneado por `Editor/FireDrill/FireDrillInstaller.cs` |
+| Alarma y evacuación al punto de encuentro | `DrillManager.cs`, `AlarmSiren.cs` (sirena procedural), `AlarmPushButton.cs`, `AssemblyPoint.cs` |
+| 3 rescates con `E` + 1 desorientado + misiones extra | `NpcPerson.cs` (IInteractable), `DoorsClosedMission.cs`, `RoomClearCheck.cs` |
+| Extintor (raycast + partículas, solo fuegos pequeños) | `FireExtinguisherTool.cs`, `DrillFirePoint.cs` |
+| Fuego y humo que se propagan; vida (de pie vs agachado) | `FireSpreadManager.cs` (propagación, fuego por las ventanas), `DrillFirePoint.cs`, `PlayerHealth.cs`, `CurtainBurn.cs` |
+| Ruta bloqueada con `NavMeshObstacle` (carve) y recálculo de rutas | `RouteBlocker.cs` (derrumbe de la escalera principal), `NpcPerson.cs` (re-planificación) |
+| Señales con **Shader Graph** (normal / emergencia / bloqueada) | `Assets/Shaders/FireDrill/EmergencySign.shadergraph`, `EmergencySign.cs` |
+| Iluminación de emergencia | `EmergencyLighting.cs` |
+| HUD y pantalla de resultados con reinicio | `DrillHUD.cs`, `ResultsScreen.cs` |
+| Escalera de emergencia exterior (pisos 1–4) | `Editor/FireDrill/FireEscapeBuilder.cs` |
+
+Scripts de juego en `Assets/Scripts/Interaction/FireDrill/`; instaladores de editor en `Assets/Scripts/Editor/FireDrill/`.
+
+### Reinstalar el simulacro en la escena
+Menú **`FICCT → Simulacro → Instalar simulacro de incendio (escena abierta)`** (no regenera la escena; recrea el grupo `FireDrill`, re-hornea el NavMesh). Luego guardar con `Ctrl+S`.
+
+> ⚠️ **No usar** `FICCT → Generate Modulo 236 Scene` ni los menús *Rebuild*: regeneran la escena desde cero y **borran el simulacro**.
+
+### Build de Windows
+`File → Build Profiles → Windows`, verificar que `Modulo236_FICCT` esté en la lista de escenas y pulsar **Build** (por ejemplo en `Builds/Windows/`).
+
+---
+
 ## Qué incluye
 
 - **Exterior exacto (`ExteriorBuilder`):**
@@ -34,7 +94,7 @@ Repositorio de prueba en **Unity `6000.6.7f1`** con el modelado arquitectónico 
 ### Opción 1: Desde Unity Hub (recomendado)
 1. Abre **Unity Hub**, haz clic en **Add → Add project from disk** y selecciona esta carpeta (`TERROR_EN_LA_FICCT`) con Unity `6000.6.7f1`.
 2. Abre la escena `Assets/Scenes/Modulo236_FICCT.unity` y presiona el botón **Play (▶)** arriba al centro.
-3. Para regenerar toda la geometría desde cero dentro del editor: menú **`FICCT → Generate Modulo 236 Scene`**.
+3. ⚠️ El menú **`FICCT → Generate Modulo 236 Scene`** regenera toda la geometría desde cero y **borra el simulacro de incendio** (ver arriba cómo reinstalarlo).
 
 ### Opción 2: Ejecutable Linux compilado (recomendado desde terminal)
 1. Ejecuta `./play.sh` desde la raíz del proyecto (detecta automáticamente el entorno FHS en NixOS y abre el juego en ventana `1280x720`):

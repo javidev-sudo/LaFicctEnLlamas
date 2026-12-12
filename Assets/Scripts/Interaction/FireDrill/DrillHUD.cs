@@ -12,6 +12,7 @@ namespace FicctModulo236.Interaction
     public sealed class DrillHUD : MonoBehaviour
     {
         private Text _status, _timer, _people, _objective, _missions, _banner;
+        private Image _objectiveBox, _bannerBg;
         private Image _statusBar;
         private Image _smokeOverlay, _dangerVignette;
         private RectTransform _healthFill, _chargeFill;
@@ -29,6 +30,7 @@ namespace FicctModulo236.Interaction
         {
             DrillManager.FireStarted += OnFire;
             DrillManager.AlarmRaised += OnAlarm;
+            DrillManager.RouteBlocked += OnRouteBlocked;
             DrillManager.DrillEnded += OnEnded;
         }
 
@@ -36,6 +38,7 @@ namespace FicctModulo236.Interaction
         {
             DrillManager.FireStarted -= OnFire;
             DrillManager.AlarmRaised -= OnAlarm;
+            DrillManager.RouteBlocked -= OnRouteBlocked;
             DrillManager.DrillEnded -= OnEnded;
         }
 
@@ -55,6 +58,8 @@ namespace FicctModulo236.Interaction
             _bannerUntil = 0f;
             gameObject.SetActive(false);
         }
+
+        private void OnRouteBlocked() => ShowBanner("¡DERRUMBE EN LA ESCALERA PRINCIPAL!\n<size=26>Usa la escalera de emergencia de metal, al fondo del pasillo (junto a los baños)</size>", 8f);
 
         public void ShowBanner(string text, float seconds)
         {
@@ -78,10 +83,12 @@ namespace FicctModulo236.Interaction
                     _objective.text = $"Objetivo: activa un pulsador rojo de alarma (E)\n<color=#BBBBBB>Alarma automática en {dm.AutoAlarmRemaining:0} s</color>";
                     break;
                 case DrillManager.DrillPhase.Alarm:
-                    SetStatus("¡ALARMA! EVACUACIÓN", FicctUITheme.StatusDanger);
+                    SetStatus(dm.IsRouteBlocked ? "¡RUTA BLOQUEADA! EVACUACIÓN" : "¡ALARMA! EVACUACIÓN", FicctUITheme.StatusDanger);
                     _objective.text = dm.RescuedCount < dm.RescueTotal
                         ? "Objetivo: rescata a los heridos (marca AYUDA) y llega al punto de encuentro"
                         : "Objetivo: llega al punto de encuentro en la plaza";
+                    if (dm.IsRouteBlocked)
+                        _objective.text += "\n<color=#FFB347>Escalera principal bloqueada (3er→2do piso): usa la escalera de metal del fondo</color>";
                     break;
                 case DrillManager.DrillPhase.Finishing:
                     SetStatus("EN EL PUNTO DE ENCUENTRO", FicctUITheme.StatusSuccess);
@@ -106,6 +113,9 @@ namespace FicctModulo236.Interaction
 
             float a = Time.time < _bannerUntil ? Mathf.Clamp01((_bannerUntil - Time.time) / 0.6f) : 0f;
             _banner.color = new Color(1f, 0.92f, 0.85f, a);
+            _bannerBg.color = new Color(0f, 0f, 0f, 0.62f * a);
+            _objective.text = _objective.text.Replace("Objetivo: ", "");
+            _objectiveBox.gameObject.SetActive(!string.IsNullOrEmpty(_objective.text));
         }
 
         private void UpdateVitals(DrillManager dm)
@@ -140,14 +150,14 @@ namespace FicctModulo236.Interaction
         private static RectTransform Bar(Transform parent, string name, float y, Color fill, out Text label, out Image fillImg)
         {
             var bg = CanvasHUDBuilder.CreatePanel(parent, name, new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(0.5f, 0f),
-                new Vector2(0f, y), new Vector2(-32f, 26f), new Color(0f, 0f, 0f, 0.55f));
+                new Vector2(0f, y), new Vector2(-32f, 34f), new Color(0f, 0f, 0f, 0.55f));
             fillImg = CanvasHUDBuilder.CreatePanel(bg.transform, "Fill", Vector2.zero, Vector2.one, new Vector2(0f, 0.5f),
                 Vector2.zero, Vector2.zero, fill);
             var rt = fillImg.rectTransform;
             rt.offsetMin = Vector2.zero;
             rt.offsetMax = Vector2.zero;
             label = CanvasHUDBuilder.CreateText(bg.transform, "Label", Vector2.zero, Vector2.one, new Vector2(10f, 0f),
-                new Vector2(-10f, 0f), 15, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+                new Vector2(-10f, 0f), 21, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             return rt;
         }
 
@@ -177,36 +187,55 @@ namespace FicctModulo236.Interaction
 
             // Vitals (bottom left): health + extinguisher charge
             var vitals = CanvasHUDBuilder.CreatePanel(root, "Vitals", Vector2.zero, Vector2.zero, Vector2.zero,
-                new Vector2(24f, 24f), new Vector2(380f, 96f), FicctUITheme.CardBackground, CanvasHUDBuilder.GetRoundedPanelSprite());
-            _healthFill = Bar(vitals.transform, "HealthBar", 56f, FicctUITheme.StatusSuccess, out _healthText, out _healthFillImg);
+                new Vector2(24f, 24f), new Vector2(460f, 112f), FicctUITheme.CardBackground, CanvasHUDBuilder.GetRoundedPanelSprite());
+            _healthFill = Bar(vitals.transform, "HealthBar", 62f, FicctUITheme.StatusSuccess, out _healthText, out _healthFillImg);
             _chargeFill = Bar(vitals.transform, "ChargeBar", 16f, new Color(0.85f, 0.85f, 0.9f), out _chargeText, out _);
             _chargeRow = _chargeFill.parent.gameObject;
             _chargeText.color = new Color(0.1f, 0.1f, 0.12f);
-            _warning = CanvasHUDBuilder.CreateText(root, "Warning", new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.3f),
-                Vector2.zero, Vector2.zero, 30, TextAnchor.MiddleCenter, new Color(1f, 0.75f, 0.3f), FontStyle.Bold);
+            _warning = CanvasHUDBuilder.CreateText(root, "Warning", new Vector2(0.15f, 0.2f), new Vector2(0.85f, 0.31f),
+                Vector2.zero, Vector2.zero, 38, TextAnchor.MiddleCenter, new Color(1f, 0.75f, 0.3f), FontStyle.Bold);
 
+            // ── "What to do now" box (top centre): the most important line on screen ──
+            _objectiveBox = CanvasHUDBuilder.CreatePanel(root, "ObjectiveBox", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f),
+                new Vector2(0.5f, 1f), new Vector2(-40f, -62f), new Vector2(740f, 168f), new Color(0.04f, 0.04f, 0.05f, 0.82f),
+                CanvasHUDBuilder.GetRoundedPanelSprite());
+            var ob = _objectiveBox.transform;
+            CanvasHUDBuilder.CreateText(ob, "ObjectiveLabel", new Vector2(0f, 1f), new Vector2(1f, 1f),
+                new Vector2(20f, -36f), new Vector2(-20f, -6f), 20, TextAnchor.MiddleCenter, new Color(1f, 0.78f, 0.25f), FontStyle.Bold)
+                .text = "QUÉ HACER AHORA";
+            _objective = CanvasHUDBuilder.CreateText(ob, "Objective", Vector2.zero, Vector2.one,
+                new Vector2(20f, 8f), new Vector2(-20f, -38f), 27, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
+            _objective.lineSpacing = 1.05f;
+            _objective.resizeTextForBestFit = true;   // long objectives shrink to fit inside the box
+            _objective.resizeTextMinSize = 17;
+            _objective.resizeTextMaxSize = 27;
+            _objective.verticalOverflow = VerticalWrapMode.Truncate;
+
+            // ── Drill panel (top right): status, time, people, missions ──
             var panel = CanvasHUDBuilder.CreatePanel(root, "DrillPanel", new Vector2(1f, 1f), new Vector2(1f, 1f),
-                new Vector2(1f, 1f), new Vector2(-24f, -24f), new Vector2(460f, 360f), FicctUITheme.CardBackground,
+                new Vector2(1f, 1f), new Vector2(-20f, -18f), new Vector2(560f, 470f), new Color(0.04f, 0.04f, 0.05f, 0.82f),
                 CanvasHUDBuilder.GetRoundedPanelSprite());
             var p = panel.transform;
 
             _statusBar = CanvasHUDBuilder.CreatePanel(p, "StatusBar", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, 44f), FicctUITheme.StatusSuccess,
+                new Vector2(0.5f, 1f), Vector2.zero, new Vector2(0f, 56f), FicctUITheme.StatusSuccess,
                 CanvasHUDBuilder.GetRoundedPanelSprite());
             _status = CanvasHUDBuilder.CreateText(_statusBar.transform, "Status", Vector2.zero, Vector2.one,
-                new Vector2(14f, 0f), new Vector2(-14f, 0f), 20, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+                new Vector2(18f, 0f), new Vector2(-18f, 0f), 27, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
 
             _timer = CanvasHUDBuilder.CreateText(p, "Timer", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                new Vector2(16f, -80f), new Vector2(-16f, -50f), 18, TextAnchor.MiddleLeft, FicctUITheme.TextPrimary);
+                new Vector2(20f, -102f), new Vector2(-20f, -62f), 25, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             _people = CanvasHUDBuilder.CreateText(p, "People", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                new Vector2(16f, -108f), new Vector2(-16f, -80f), 16, TextAnchor.MiddleLeft, FicctUITheme.TextPrimary);
-            _objective = CanvasHUDBuilder.CreateText(p, "Objective", new Vector2(0f, 1f), new Vector2(1f, 1f),
-                new Vector2(16f, -160f), new Vector2(-16f, -110f), 15, TextAnchor.UpperLeft, new Color(1f, 0.85f, 0.4f));
+                new Vector2(20f, -140f), new Vector2(-20f, -102f), 23, TextAnchor.MiddleLeft, Color.white);
             _missions = CanvasHUDBuilder.CreateText(p, "Missions", new Vector2(0f, 0f), new Vector2(1f, 1f),
-                new Vector2(16f, 10f), new Vector2(-16f, -165f), 15, TextAnchor.UpperLeft, FicctUITheme.TextSecondary);
+                new Vector2(20f, 12f), new Vector2(-20f, -150f), 21, TextAnchor.UpperLeft, new Color(0.92f, 0.92f, 0.94f));
+            _missions.lineSpacing = 1.12f;
 
-            _banner = CanvasHUDBuilder.CreateText(root, "Banner", new Vector2(0.1f, 0.62f), new Vector2(0.9f, 0.82f),
-                Vector2.zero, Vector2.zero, 40, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.85f, 0f), FontStyle.Bold);
+            // ── Big centre announcements, on a dark band so they are readable over fire and smoke ──
+            _bannerBg = CanvasHUDBuilder.CreatePanel(root, "BannerBg", new Vector2(0f, 0.33f), new Vector2(1f, 0.53f),
+                new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, new Color(0f, 0f, 0f, 0f));
+            _banner = CanvasHUDBuilder.CreateText(root, "Banner", new Vector2(0.06f, 0.33f), new Vector2(0.94f, 0.53f),
+                Vector2.zero, Vector2.zero, 46, TextAnchor.MiddleCenter, new Color(1f, 0.92f, 0.85f, 0f), FontStyle.Bold);
         }
     }
 }

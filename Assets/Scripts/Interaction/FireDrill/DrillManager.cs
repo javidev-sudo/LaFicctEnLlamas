@@ -32,6 +32,17 @@ namespace FicctModulo236.Interaction
         public static event Action FireStarted;
         public static event Action AlarmRaised;
         public static event Action DrillEnded;
+        /// <summary>A route was blocked (stair collapse): evacuees must re-plan.</summary>
+        public static event Action RouteBlocked;
+
+        public bool IsRouteBlocked { get; private set; }
+
+        public void NotifyRouteBlocked()
+        {
+            if (IsRouteBlocked) return;
+            IsRouteBlocked = true;
+            RouteBlocked?.Invoke();
+        }
 
         [Header("Scene references (set by the installer)")]
         [SerializeField] private Transform playerSpawn;

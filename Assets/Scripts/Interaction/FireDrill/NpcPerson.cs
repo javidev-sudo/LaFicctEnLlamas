@@ -114,12 +114,14 @@ namespace FicctModulo236.Interaction
         private void OnEnable()
         {
             DrillManager.AlarmRaised += OnAlarm;
+            DrillManager.RouteBlocked += OnRouteBlocked;
             DrillManager.FireStarted += OnFire;
         }
 
         private void OnDisable()
         {
             DrillManager.AlarmRaised -= OnAlarm;
+            DrillManager.RouteBlocked -= OnRouteBlocked;
             DrillManager.FireStarted -= OnFire;
         }
 
@@ -252,8 +254,21 @@ namespace FicctModulo236.Interaction
                 if (floor >= 1 && dm.FireEscapeExit != null) exit = dm.FireEscapeExit;
                 else if (dm.EmergencyExit != null) exit = dm.EmergencyExit;
             }
+            if (AboveCollapse(dm)) exit = dm.FireEscapeExit;
             if (exit == null) { _evacLeg = 1; _evacTarget = dm.Assembly.RandomGatherSpot(); }
             else _evacTarget = exit.position + new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
+            _agent.SetDestination(_evacTarget);
+        }
+
+        /// <summary>Main stair collapsed between the 3rd and 2nd floor: anyone above it must use the metal stair.</summary>
+        private bool AboveCollapse(DrillManager dm) =>
+            dm.IsRouteBlocked && dm.FireEscapeExit != null && transform.position.y > 9.5f;
+
+        private void OnRouteBlocked()
+        {
+            var dm = DrillManager.Instance;
+            if (dm == null || _state != NpcState.Evacuate || _evacLeg != 0 || !AboveCollapse(dm)) return;
+            _evacTarget = dm.FireEscapeExit.position + new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-0.8f, 0.8f));
             _agent.SetDestination(_evacTarget);
         }
 

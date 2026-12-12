@@ -157,6 +157,12 @@ namespace FicctModulo236.Editor
             // ── Phase 4: fire spread, windows, smoke, extinguishers ──
             report.Append(" ").Append(FireDrillPhase4.Install(root.transform, content));
 
+            // ── Phase 5: blocked route (main stair collapse, NavMeshObstacle carve) ──
+            report.Append(" ").Append(FireDrillPhase5.Install(root.transform));
+
+            // ── Phase 6: Shader Graph exit signs + emergency lighting ──
+            report.Append(" ").Append(FireDrillPhase6.Install(root.transform));
+
             Undo.CollapseUndoOperations(group);
             EditorSceneManager.MarkSceneDirty(scene);
             Selection.activeGameObject = root;

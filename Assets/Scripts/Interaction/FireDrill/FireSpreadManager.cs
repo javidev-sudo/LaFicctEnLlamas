@@ -181,7 +181,10 @@ namespace FicctModulo236.Interaction
             CreateFire(candidates[pick], fire.Zone);
         }
 
-        private void CreateFire(Vector3 pos, string zone)
+        /// <summary>Starts a fire at any point (e.g. the stair collapse). Large fires can't be extinguished.</summary>
+        public DrillFirePoint IgniteAt(Vector3 pos, string zone, bool large) => CreateFire(pos, zone, large);
+
+        private DrillFirePoint CreateFire(Vector3 pos, string zone, bool large = false)
         {
             var go = new GameObject($"FuegoPropagado_{++_created}");
             go.transform.SetParent(transform, false);
@@ -204,10 +207,11 @@ namespace FicctModulo236.Interaction
             light.shadows = LightShadows.None;
 
             var fp = go.AddComponent<DrillFirePoint>();
-            fp.Configure(zone, 0f, false, visual, light);
+            fp.Configure(zone, 0f, large, visual, light);
             if (visual != null) visual.SetActive(false);
             light.enabled = false;
             fp.Ignite();
+            return fp;
         }
 
         private void IgniteWindow(WindowSpot w)
