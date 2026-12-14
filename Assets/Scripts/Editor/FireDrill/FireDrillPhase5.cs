@@ -6,7 +6,7 @@ namespace FicctModulo236.Editor
 {
     /// <summary>
     /// Phase 5: blocked route. Rubble for the main stair flight that goes from the 3rd floor down to the half
-    /// landing (world x 3..6.8, z 28.8..31.4). It stays hidden until RouteBlocker collapses it 45 s after the
+    /// landing (world x 3..6.8, z 28.8..31.4). It stays hidden until RouteBlocker collapses it 75 s after the
     /// alarm; then its NavMeshObstacle (carve) removes that flight from the NavMesh and its collider blocks the
     /// player. Installed after the NavMesh bake, and inactive, so it is not baked in.
     /// </summary>
@@ -61,8 +61,8 @@ namespace FicctModulo236.Editor
             debris.SetActive(false);
 
             Vector3 landing = FireDrillPhase2.OnNav(new Vector3(1.6f, F3 + 0.3f, 31.6f)) + Vector3.up * 0.1f;
-            blocker.Configure(debris, new Vector3(4.8f, SlopeY(4.8f), 30.1f), landing, 45f);
-            return "Ruta bloqueada: escalera principal 3er→2do piso a los 45 s de la alarma.";
+            blocker.Configure(debris, new Vector3(4.8f, SlopeY(4.8f), 30.1f), landing, 75f);
+            return "Ruta bloqueada: escalera principal 3er→2do piso a los 75 s de la alarma.";
         }
 
         private static void Piece(Transform parent, string name, Vector3 pos, Vector3 size, Vector3 euler, Material mat)

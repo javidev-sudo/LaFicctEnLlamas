@@ -91,7 +91,21 @@ namespace FicctModulo236.Interaction
         public float ElapsedTime => (_endTime >= 0f ? _endTime : Time.time) - _startTime;
         public float AlarmResponseTime => _alarmTime < 0f || _fireTime < 0f ? -1f : _alarmTime - _fireTime;
         public float AutoAlarmRemaining => _phase == DrillPhase.Fire ? Mathf.Max(0f, autoAlarmDelay - (Time.time - _fireTime)) : 0f;
-        public bool IsSuccess => !_playerDied && TotalPeople > 0 && SafeCount >= Mathf.CeilToInt(TotalPeople * successRatio);
+        // ── Points and rescue goals ──
+        public const string MissionStaff = "personal";
+        public const string MissionStudents = "estudiantes";
+        /// <summary>Students the player must rescue (injured / disoriented) for a success.</summary>
+        public const int StudentsToRescue = 2;
+
+        public int Score => _people.Where(p => p != null && p.State == NpcPerson.NpcState.Safe).Sum(p => p.Points);
+        public int MaxScore => _people.Where(p => p != null).Sum(p => p.Points);
+        public int StaffTotal => _people.Count(p => p != null && !p.IsStudent);
+        public int StaffSafe => _people.Count(p => p != null && !p.IsStudent && p.State == NpcPerson.NpcState.Safe);
+        public int StudentsRescued => _people.Count(p => p != null && p.IsStudent && p.RescuedByPlayer);
+
+        /// <summary>Success: the player got out alive, every staff member (dean, vice-dean, secretary,
+        /// assistant, teacher) is safe, and the player rescued at least 2 students.</summary>
+        public bool IsSuccess => !_playerDied && TotalPeople > 0 && StaffSafe >= StaffTotal && StudentsRescued >= StudentsToRescue;
 
         public void Configure(Transform spawn, Transform main, Transform emergency, AssemblyPoint assembly,
             AlarmSiren alarmSiren, List<DrillFirePoint> fires)
@@ -123,6 +137,7 @@ namespace FicctModulo236.Interaction
             _startTime = Time.time;
             _people.AddRange(FindObjectsByType<NpcPerson>(FindObjectsInactive.Exclude).OrderBy(p => p.name));
             RegisterExtraMissions();
+            CollectEmergencyDoors();
             _player = FindAnyObjectByType<FirstPersonController>();
             if (_player != null)
             {
@@ -144,6 +159,7 @@ namespace FicctModulo236.Interaction
         private void Update()
         {
             TrackPlayerVelocity();
+            if (_phase != DrillPhase.Ended) UpdateGoalMissions();
             switch (_phase)
             {
                 case DrillPhase.Fire:
@@ -230,11 +246,47 @@ namespace FicctModulo236.Interaction
         {
             if (_phase == DrillPhase.Ended) return;
             if (_endTime < 0f) _endTime = Time.time;
+            UpdateGoalMissions();
             _phase = DrillPhase.Ended;
             foreach (var m in _missions)
                 if (m.state == MissionState.Pending) m.state = MissionState.Failed;
             if (siren != null) siren.Stop();
             DrillEnded?.Invoke();
+        }
+
+        // ── Emergency exits (followers leave the player there) ──
+
+        private readonly List<(Vector3 pos, Transform exit)> _emergencyDoors = new List<(Vector3, Transform)>();
+
+        /// <summary>Metal fire-escape doors (floors 1-4) lead to the escape exit; the rear ground-floor door and
+        /// the foot of the metal stair are exits themselves.</summary>
+        private void CollectEmergencyDoors()
+        {
+            _emergencyDoors.Clear();
+            foreach (var t in FindObjectsByType<Transform>(FindObjectsInactive.Exclude))
+            {
+                if (!t.name.StartsWith("PuertaEmergencia_P")) continue;
+                var rs = t.GetComponentsInChildren<Renderer>();
+                if (rs.Length == 0) continue;
+                var b = rs[0].bounds;
+                foreach (var r in rs) b.Encapsulate(r.bounds);
+                _emergencyDoors.Add((new Vector3(b.center.x, b.min.y, b.center.z), fireEscapeExit != null ? fireEscapeExit : emergencyExit));
+            }
+            if (emergencyExit != null) _emergencyDoors.Add((emergencyExit.position, emergencyExit));
+            if (fireEscapeExit != null) _emergencyDoors.Add((fireEscapeExit.position, fireEscapeExit));
+        }
+
+        /// <summary>True when a point is next to an emergency exit; returns where people should go from there.</summary>
+        public bool NearEmergencyExit(Vector3 p, float radius, out Transform exit)
+        {
+            exit = null;
+            foreach (var d in _emergencyDoors)
+            {
+                if (Mathf.Abs(p.y - d.pos.y) > 1.6f) continue; // same floor only
+                Vector2 a = new Vector2(p.x, p.z), c = new Vector2(d.pos.x, d.pos.z);
+                if (Vector2.Distance(a, c) <= radius) { exit = d.exit; return exit != null; }
+            }
+            return false;
         }
 
         // ── Missions ──
@@ -254,14 +306,35 @@ namespace FicctModulo236.Interaction
         /// <summary>Missions in a fixed order: alarm, rescues, disoriented person, doors, empty room.</summary>
         private void RegisterExtraMissions()
         {
-            foreach (var p in _people.Where(p => p.Role == NpcPerson.RescueRole.Trapped))
-                AddMission(p.MissionId, p.MissionTitle);
-            foreach (var p in _people.Where(p => p.Role == NpcPerson.RescueRole.Disoriented))
-                AddMission(p.MissionId, p.MissionTitle);
+            if (StaffTotal > 0) AddMission(MissionStaff, StaffMissionTitle());
+            AddMission(MissionStudents, StudentsMissionTitle());
             foreach (var d in FindObjectsByType<DoorsClosedMission>(FindObjectsInactive.Exclude))
                 AddMission(d.MissionId, d.MissionTitle);
             foreach (var r in FindObjectsByType<RoomClearCheck>(FindObjectsInactive.Exclude))
                 AddMission(r.MissionId, r.MissionTitle);
+        }
+
+        private string StaffMissionTitle() =>
+            $"Avisar y evacuar al personal: decano, vicedecano, secretaria, docente y auxiliar ({StaffSafe}/{StaffTotal})";
+        private string StudentsMissionTitle() =>
+            $"Rescatar al menos {StudentsToRescue} estudiantes heridos o desorientados ({Mathf.Min(StudentsRescued, StudentsToRescue)}/{StudentsToRescue})";
+
+        /// <summary>Keeps the combined missions' progress and state up to date.</summary>
+        private void UpdateGoalMissions()
+        {
+            foreach (var m in _missions)
+            {
+                if (m.id == MissionStaff)
+                {
+                    if (m.state == MissionState.Pending) m.title = StaffMissionTitle();
+                    if (StaffTotal > 0 && StaffSafe >= StaffTotal) SetMission(MissionStaff, MissionState.Done);
+                }
+                else if (m.id == MissionStudents)
+                {
+                    if (m.state == MissionState.Pending) m.title = StudentsMissionTitle();
+                    if (StudentsRescued >= StudentsToRescue) SetMission(MissionStudents, MissionState.Done);
+                }
+            }
         }
 
         public int RescueTotal => _people.Count(p => p != null && p.Role == NpcPerson.RescueRole.Trapped);

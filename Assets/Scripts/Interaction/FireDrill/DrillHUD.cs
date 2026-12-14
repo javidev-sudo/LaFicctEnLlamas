@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
@@ -84,9 +85,12 @@ namespace FicctModulo236.Interaction
                     break;
                 case DrillManager.DrillPhase.Alarm:
                     SetStatus(dm.IsRouteBlocked ? "¡RUTA BLOQUEADA! EVACUACIÓN" : "¡ALARMA! EVACUACIÓN", FicctUITheme.StatusDanger);
-                    _objective.text = dm.RescuedCount < dm.RescueTotal
-                        ? "Objetivo: rescata a los heridos (marca AYUDA) y llega al punto de encuentro"
-                        : "Objetivo: llega al punto de encuentro en la plaza";
+                    if (dm.StaffSafe < dm.StaffTotal && dm.People.Any(p => p != null && p.State == NpcPerson.NpcState.Unaware))
+                        _objective.text = "Avisa al personal (E): decano, vicedecano y secretaria te siguen; docente y auxiliar salen solos por atrás";
+                    else if (dm.StudentsRescued < DrillManager.StudentsToRescue)
+                        _objective.text = $"Rescata al menos {DrillManager.StudentsToRescue} estudiantes (marca AYUDA, E): irán solos a la salida de emergencia trasera";
+                    else
+                        _objective.text = "Llega al punto de encuentro en la plaza";
                     if (dm.IsRouteBlocked)
                         _objective.text += "\n<color=#FFB347>Escalera principal bloqueada (3er→2do piso): usa la escalera de metal del fondo</color>";
                     break;
@@ -98,7 +102,7 @@ namespace FicctModulo236.Interaction
 
             float t = dm.Phase == DrillManager.DrillPhase.Normal ? dm.ElapsedTime : dm.EmergencyTime;
             _timer.text = (dm.Phase == DrillManager.DrillPhase.Normal ? "Tiempo  " : "Emergencia  ") + FormatTime(t);
-            _people.text = $"A salvo: <b>{dm.SafeCount}/{dm.TotalPeople}</b>    Rescatados: <b>{dm.RescuedCount}/{dm.RescueTotal}</b>";
+            _people.text = $"A salvo: <b>{dm.SafeCount}/{dm.TotalPeople}</b>    Puntos: <b><color=#FFD24A>{dm.Score}</color></b> / {dm.MaxScore}";
 
             var sb = new StringBuilder("<b>Misiones</b>");
             foreach (var m in dm.Missions)

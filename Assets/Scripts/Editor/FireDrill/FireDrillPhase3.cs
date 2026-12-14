@@ -98,7 +98,7 @@ namespace FicctModulo236.Editor
             sb.Append($"Atrapado/a: {p.DisplayName} ({zone}). ");
         }
 
-        private static GameObject CreateMarker(Transform person, Material mat)
+        internal static GameObject CreateMarker(Transform person, Material mat)
         {
             var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
             q.name = "Marcador_AYUDA";
@@ -114,7 +114,7 @@ namespace FicctModulo236.Editor
         }
 
         /// <summary>Walkable point inside a room, preferring a given distance band from a reference point.</summary>
-        private static Vector3 SpotInRoom(Transform root, int floor, Bounds room, Vector3 reference, float minD, float maxD)
+        internal static Vector3 SpotInRoom(Transform root, int floor, Bounds room, Vector3 reference, float minD, float maxD)
         {
             var wp = root.GetComponentsInChildren<FloorWaypoints>(true).FirstOrDefault(w => w.Floor == floor);
             var inside = wp != null
@@ -129,10 +129,10 @@ namespace FicctModulo236.Editor
             return FireDrillPhase2.OnNav(new Vector3(room.center.x, floor * FloorHeight + 0.3f, room.center.z - 2.5f));
         }
 
-        private struct RoomInfo { public string name; public Bounds bounds; }
+        internal struct RoomInfo { public string name; public Bounds bounds; }
 
         /// <summary>Rooms of a floor, the ones closest to the front (auditorium side) first.</summary>
-        private static List<RoomInfo> Rooms(Transform content, int floor, string prefix)
+        internal static List<RoomInfo> Rooms(Transform content, int floor, string prefix)
         {
             var floorRoot = content.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "Floor_" + floor);
             var list = new List<RoomInfo>();
@@ -149,6 +149,6 @@ namespace FicctModulo236.Editor
             return list.OrderByDescending(r => r.bounds.center.z).ThenBy(r => r.bounds.center.x).ToList();
         }
 
-        private static string Short(string roomName) => roomName.Replace("Room_", "");
+        internal static string Short(string roomName) => roomName.Replace("Room_", "");
     }
 }

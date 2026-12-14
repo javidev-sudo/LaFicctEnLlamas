@@ -13,7 +13,7 @@ namespace FicctModulo236.Interaction
     /// </summary>
     public sealed class RouteBlocker : MonoBehaviour
     {
-        [SerializeField] private float delayAfterAlarm = 45f;
+        [SerializeField] private float delayAfterAlarm = 75f;
         [SerializeField] private GameObject debris;          // inactive until the collapse
         [SerializeField] private Vector3 firePoint;
         [SerializeField] private Vector3 safeLanding;        // where to put the player if caught inside

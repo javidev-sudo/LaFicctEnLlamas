@@ -4,14 +4,14 @@ namespace FicctModulo236.Interaction
 {
     /// <summary>
     /// Player health during the fire drill (added at runtime by the DrillManager).
-    /// Smoke: -8/s standing, -2.5/s crouched (smoke gathers near the ceiling). Flames: -20/s.
+    /// Smoke: -6/s standing, -2/s crouched (smoke gathers near the ceiling). Flames: -20/s.
     /// Recovers slowly when out of danger. At 0 the drill ends in failure.
     /// </summary>
     public sealed class PlayerHealth : MonoBehaviour
     {
         public const float MaxHealth = 100f;
-        public const float SmokeDamageStanding = 8f;
-        public const float SmokeDamageCrouched = 2.5f;
+        public const float SmokeDamageStanding = 6f;
+        public const float SmokeDamageCrouched = 2f;
         public const float FireDamage = 20f;
         private const float RegenPerSecond = 3f;
         private const float RegenDelay = 3f;

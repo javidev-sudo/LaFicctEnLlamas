@@ -19,7 +19,7 @@ namespace FicctModulo236.Editor
     {
         public const string RootName = "FireDrill";
         private const string NavMeshAssetPath = "Assets/Scenes/Modulo236_FICCT/NavMesh-FireDrill.asset";
-        private const string ArmaturePrefabPath = "Assets/Starter Assets/Runtime/ThirdPersonController/Prefabs/PlayerArmature.prefab";
+        internal const string ArmaturePrefabPath = "Assets/Starter Assets/Runtime/ThirdPersonController/Prefabs/PlayerArmature.prefab";
         private const float FloorHeight = 3.7f;
         private const int FloorCount = 5;
 
@@ -68,8 +68,9 @@ namespace FicctModulo236.Editor
             int group = Undo.GetCurrentGroup();
 
             // Replace an earlier install
-            var old = scene.GetRootGameObjects().FirstOrDefault(g => g.name == RootName);
-            if (old != null) Undo.DestroyObjectImmediate(old);
+            // (also leftover copies such as "FireDrill (1)" from a duplicate or a recovered scene)
+            foreach (var old in scene.GetRootGameObjects().Where(g => g.name == RootName || g.name.StartsWith(RootName + " (")))
+                Undo.DestroyObjectImmediate(old);
 
             ConfigureHumanAgent();
             ExcludeFromNavMesh(scene);
@@ -80,6 +81,8 @@ namespace FicctModulo236.Editor
 
             // ── Rear metal fire escape (before the bake so the NavMesh includes it) ──
             report.Append(FireEscapeBuilder.Build(root.transform, content));
+            // ── Dean's office, 3rd floor front-left (before the bake) ──
+            report.Append(FireDrillDeanOffice.Build(root.transform, content));
             Physics.SyncTransforms();
 
             // ── NavMesh ──
@@ -153,6 +156,9 @@ namespace FicctModulo236.Editor
 
             // ── Phase 3: rescues, disoriented person, extra missions ──
             report.Append(" ").Append(FireDrillPhase3.Install(root.transform, content));
+
+            // ── Staff (dean, vice-dean, secretary, teacher, assistant): warned by the player with E ──
+            report.Append(" ").Append(FireDrillDeanOffice.CreateStaff(root.transform, content));
 
             // ── Phase 4: fire spread, windows, smoke, extinguishers ──
             report.Append(" ").Append(FireDrillPhase4.Install(root.transform, content));
@@ -249,7 +255,7 @@ namespace FicctModulo236.Editor
 
         // ── People ──
 
-        private static NpcPerson CreatePerson(Transform parent, GameObject armature, string name, Vector3 pos, float yaw)
+        internal static NpcPerson CreatePerson(Transform parent, GameObject armature, string name, Vector3 pos, float yaw)
         {
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);

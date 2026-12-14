@@ -105,7 +105,7 @@ namespace FicctModulo236.Editor
             if (lab.HasValue) list.Add(CreateFire(group, prefab, "Laboratorio 4to piso", new Vector3(lab.Value.x, f4, lab.Value.z), 22f, false));
 
             // ... and to the 3rd floor (under the auditorium)
-            list.Add(CreateFire(group, prefab, "Lobby 3er piso", new Vector3(-2.5f, f3, 36.5f), 28f, false));
+            list.Add(CreateFire(group, prefab, "Lobby 3er piso", new Vector3(3.0f, f3, 37.0f), 28f, false));
             var room3 = FrontmostRoom(content, 3, "Room_");
             if (room3.HasValue) list.Add(CreateFire(group, prefab, "Aula 3er piso", new Vector3(room3.Value.x, f3, room3.Value.z), 36f, false));
 

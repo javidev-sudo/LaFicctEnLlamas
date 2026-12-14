@@ -16,8 +16,11 @@ namespace FicctModulo236.Interaction
     [RequireComponent(typeof(NavMeshAgent))]
     public sealed class NpcPerson : MonoBehaviour, IInteractable
     {
-        public enum NpcState { Wander, Evacuate, Disoriented, Trapped, Following, Safe }
-        public enum RescueRole { None, Trapped, Disoriented }
+        public enum NpcState { Wander, Evacuate, Disoriented, Trapped, Following, Safe, Unaware }
+        /// <summary>Staff: does not hear the alarm (office, class); the player has to warn them with E.</summary>
+        public enum RescueRole { None, Trapped, Disoriented, Staff }
+        /// <summary>Who the person is: shown on a small sign above the head and worth points when saved.</summary>
+        public enum PersonRole { Estudiante, Decano, Vicedecano, Secretaria, Auxiliar, Docente }
 
         [SerializeField] private string displayName = "Estudiante";
         [SerializeField] private int floor;
@@ -40,6 +43,9 @@ namespace FicctModulo236.Interaction
         [SerializeField] private Transform body;
         [SerializeField] private GameObject helpMarker;
 
+        [Header("Role and points")]
+        [SerializeField] private PersonRole personRole = PersonRole.Estudiante;
+
         private const float FollowGiveUpDistance = 14f;
 
         private static readonly int SpeedId = Animator.StringToHash("Speed");
@@ -59,6 +65,7 @@ namespace FicctModulo236.Interaction
         private Vector3 _confusedCenter;
         private float _followTimer;
         private float _yieldUntil;
+        private bool _helpedByPlayer;
 
         public string DisplayName => displayName;
         public int Floor => floor;
@@ -68,6 +75,46 @@ namespace FicctModulo236.Interaction
         public RescueRole Role => role;
         public string RescueZone => rescueZone;
         public string MissionId => "rescate_" + name;
+        public PersonRole Person => personRole;
+        public bool IsStudent => personRole == PersonRole.Estudiante;
+        /// <summary>Points when this person reaches the assembly point.</summary>
+        public int Points => PointsFor(personRole);
+        public string RoleLabel => RoleName(personRole);
+        /// <summary>The player helped them (lifted, guided or warned) and they are safe.</summary>
+        public bool RescuedByPlayer => _helpedByPlayer && _state == NpcState.Safe;
+        public bool HelpedByPlayer => _helpedByPlayer;
+
+        public static int PointsFor(PersonRole r)
+        {
+            switch (r)
+            {
+                case PersonRole.Decano:
+                case PersonRole.Vicedecano: return 20;
+                case PersonRole.Auxiliar:
+                case PersonRole.Docente: return 10;
+                default: return 5; // Estudiante, Secretaria
+            }
+        }
+
+        public static string RoleName(PersonRole r)
+        {
+            switch (r)
+            {
+                case PersonRole.Decano: return "Decano";
+                case PersonRole.Vicedecano: return "Vicedecano";
+                case PersonRole.Secretaria: return "Secretaria";
+                case PersonRole.Auxiliar: return "Auxiliar de materia";
+                case PersonRole.Docente: return "Docente";
+                default: return "Estudiante";
+            }
+        }
+
+        public void ConfigureRole(PersonRole r) => personRole = r;
+
+        /// <summary>Dean, vice-dean and secretary follow the player; everybody else, once helped, goes alone
+        /// to the rear emergency exit (metal fire escape).</summary>
+        public bool FollowsPlayer => personRole == PersonRole.Decano || personRole == PersonRole.Vicedecano
+                                     || personRole == PersonRole.Secretaria;
         public string MissionTitle => role == RescueRole.Trapped
             ? $"Rescatar a {displayName} ({rescueZone})"
             : $"Guiar a {displayName}, desorientado/a ({rescueZone})";
@@ -109,6 +156,7 @@ namespace FicctModulo236.Interaction
             if (body == null && _animator != null) body = _animator.transform;
             if (helpMarker != null) helpMarker.SetActive(false);
             ApplyClothesColor();
+            RoleTag.Create(this);
         }
 
         private void OnEnable()
@@ -151,7 +199,8 @@ namespace FicctModulo236.Interaction
             {
                 case NpcState.Wander:
                     // Trapped people stay at their spot (studying / attending) until the fire catches them
-                    if (role != RescueRole.Trapped) UpdateWander();
+                    // Staff stay at their desk / class
+                    if (role != RescueRole.Trapped && role != RescueRole.Staff) UpdateWander();
                     break;
                 case NpcState.Evacuate:
                     UpdateEvacuate();
@@ -174,7 +223,7 @@ namespace FicctModulo236.Interaction
             Camera cam = dm != null && dm.Player != null ? dm.Player.PlayerCamera : Camera.main;
             if (cam == null) return;
             var t = helpMarker.transform;
-            t.position = transform.position + Vector3.up * (_state == NpcState.Trapped ? 1.0f : 2.15f)
+            t.position = transform.position + Vector3.up * (_state == NpcState.Trapped ? 1.15f : 2.45f)
                          + Vector3.up * (Mathf.Sin(Time.time * 3f) * 0.05f);
             t.rotation = Quaternion.LookRotation(t.position - cam.transform.position);
         }
@@ -217,12 +266,23 @@ namespace FicctModulo236.Interaction
         private void OnFire()
         {
             if (role == RescueRole.Trapped && _state == NpcState.Wander) FallInjured();
+            else if (role == RescueRole.Staff && _state == NpcState.Wander) BecomeUnaware();
+        }
+
+        /// <summary>Staff keep working: they did not hear the alarm. Shows the marker until the player warns them.</summary>
+        private void BecomeUnaware()
+        {
+            _state = NpcState.Unaware;
+            _waiting = false;
+            if (_agent.isOnNavMesh) _agent.ResetPath();
+            if (helpMarker != null) helpMarker.SetActive(true);
         }
 
         private void OnAlarm()
         {
             if (!isActiveAndEnabled || _state != NpcState.Wander) return;
             if (role == RescueRole.Trapped) { FallInjured(); return; }
+            if (role == RescueRole.Staff) { BecomeUnaware(); return; }
             StartCoroutine(ReactThenEvacuate());
         }
 
@@ -236,7 +296,9 @@ namespace FicctModulo236.Interaction
 
         // ── Evacuation ──
 
-        public void BeginEvacuation()
+        public void BeginEvacuation() => BeginEvacuation(null);
+
+        private void BeginEvacuation(Transform forcedExit)
         {
             var dm = DrillManager.Instance;
             if (dm == null) return;
@@ -255,6 +317,7 @@ namespace FicctModulo236.Interaction
                 else if (dm.EmergencyExit != null) exit = dm.EmergencyExit;
             }
             if (AboveCollapse(dm)) exit = dm.FireEscapeExit;
+            if (forcedExit != null) exit = forcedExit;
             if (exit == null) { _evacLeg = 1; _evacTarget = dm.Assembly.RandomGatherSpot(); }
             else _evacTarget = exit.position + new Vector3(Random.Range(-1f, 1f), 0f, Random.Range(-1f, 1f));
             _agent.SetDestination(_evacTarget);
@@ -306,11 +369,8 @@ namespace FicctModulo236.Interaction
             _state = NpcState.Safe;
             _agent.isStopped = false;
             _agent.speed = walkSpeed;
-            if (role != RescueRole.None && DrillManager.Instance != null)
-            {
-                DrillManager.Instance.SetMission(MissionId, DrillManager.MissionState.Done);
-                DrillManager.Notify($"¡{displayName} está a salvo en el punto de encuentro!");
-            }
+            if (DrillManager.Instance != null && (_helpedByPlayer || !IsStudent))
+                DrillManager.Notify($"+{Points} pts · {RoleLabel} {displayName} a salvo en el punto de encuentro");
         }
 
         // ── Trapped / injured ──
@@ -359,6 +419,16 @@ namespace FicctModulo236.Interaction
             if (NavMesh.SamplePosition(p, out var hit, 1f, NavMesh.AllAreas)) _agent.SetDestination(hit.position);
         }
 
+        /// <summary>Helped by the player: stands up (if injured) and walks alone to the rear emergency exit.</summary>
+        private void GoToRearExitAlone(bool injured)
+        {
+            SetLyingDown(false);
+            if (helpMarker != null) helpMarker.SetActive(false);
+            useEmergencyExit = true;
+            if (injured) evacuationSpeed = Mathf.Min(evacuationSpeed, 1.9f); // limping
+            BeginEvacuation();
+        }
+
         // ── Following the player ──
 
         private void StartFollowing()
@@ -393,6 +463,17 @@ namespace FicctModulo236.Interaction
             }
 
             float dist = Vector3.Distance(transform.position, player.transform.position);
+
+            // The player reached an emergency exit with them: they leave through it on their own
+            if (dist < 7f && Mathf.Abs(transform.position.y - player.transform.position.y) < 1.6f
+                && dm.NearEmergencyExit(player.transform.position, 3.5f, out var exitHere))
+            {
+                if (helpMarker != null) helpMarker.SetActive(false);
+                useEmergencyExit = true;
+                BeginEvacuation(exitHere);
+                DrillManager.Notify($"{RoleLabel} {displayName} sale por la salida de emergencia y va al punto de encuentro.");
+                return;
+            }
             bool lost = dist > FollowGiveUpDistance;
             _agent.isStopped = lost;
             if (helpMarker != null) helpMarker.SetActive(lost); // waits, asking for help again
@@ -470,7 +551,8 @@ namespace FicctModulo236.Interaction
                 switch (_state)
                 {
                     case NpcState.Trapped: return $"<b>[E] Ayudar a {displayName} a levantarse</b>";
-                    case NpcState.Disoriented: return $"<b>[E] Guiar a {displayName} a la salida</b>";
+                    case NpcState.Disoriented: return $"<b>[E] Indicar a {displayName} la salida de emergencia</b>";
+                    case NpcState.Unaware: return $"<b>[E] Avisar a {displayName} ({RoleLabel}): ¡evacúe!</b>";
                     default: return string.Empty;
                 }
             }
@@ -478,16 +560,19 @@ namespace FicctModulo236.Interaction
 
         public void Interact(GameObject interactor)
         {
-            if (_state == NpcState.Trapped)
+            if (_state != NpcState.Unaware && _state != NpcState.Trapped && _state != NpcState.Disoriented) return;
+            bool injured = _state == NpcState.Trapped;
+            _helpedByPlayer = true;
+            if (FollowsPlayer)
             {
                 StartFollowing();
-                DrillManager.Notify($"{displayName} te sigue. Llévalo/a al punto de encuentro en la plaza.");
+                DrillManager.Notify($"{RoleLabel} {displayName} te sigue. Llévalo/a al punto de encuentro en la plaza.");
+                return;
             }
-            else if (_state == NpcState.Disoriented)
-            {
-                StartFollowing();
-                DrillManager.Notify($"{displayName} te sigue. Guíalo/a hasta la planta baja.");
-            }
+            GoToRearExitAlone(injured);
+            DrillManager.Notify(injured
+                ? $"{displayName} se levanta y va sola/o a la salida de emergencia trasera."
+                : $"{RoleLabel} {displayName}: «¡Gracias! Voy por la salida de emergencia de atrás.»");
         }
 
         // ── Visuals ──

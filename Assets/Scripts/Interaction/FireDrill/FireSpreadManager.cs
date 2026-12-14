@@ -36,11 +36,11 @@ namespace FicctModulo236.Interaction
         [SerializeField] private List<DrillFirePoint> seeds = new List<DrillFirePoint>();
         [SerializeField] private List<Vector3> candidates = new List<Vector3>();
         [SerializeField] private List<WindowSpot> windows = new List<WindowSpot>();
-        [SerializeField] private Vector2 spreadInterval = new Vector2(20f, 25f);
+        [SerializeField] private Vector2 spreadInterval = new Vector2(32f, 40f);
         [SerializeField] private float spreadDistance = 4.5f;
         [SerializeField] private int maxFires = 34;
         [SerializeField] private int maxFiresPerFloor = 18;
-        [SerializeField] private float growSeconds = 60f;
+        [SerializeField] private float growSeconds = 90f;
         [SerializeField] private float windowMinAge = 20f;
 
         [Header("Auditorium (smoke is slower with its doors closed)")]

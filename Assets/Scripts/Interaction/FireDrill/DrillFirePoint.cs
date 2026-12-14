@@ -21,7 +21,7 @@ namespace FicctModulo236.Interaction
 
         private const float ExtinguishSeconds = 2.5f;
         private const float MaxSmokeRadius = 6f;
-        private const float SmokeGrowRate = 0.07f;    // m/s
+        private const float SmokeGrowRate = 0.05f;    // m/s
 
         private static AudioClip _crackle;
         private AudioSource _audio;
