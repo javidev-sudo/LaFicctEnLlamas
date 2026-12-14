@@ -6,16 +6,20 @@ Simulación en primera persona de un **simulacro de incendio** dentro del **Mód
 
 ## Entregables
 
+> 🎬🎮 **Video y juego:** el video de la partida y el ejecutable del juego están en esta carpeta de Google Drive: **[https://drive.google.com/drive/folders/1iOlrrISNhz7zdQqr3wQ9GCfABcxrb42D?usp=drive_link](https://drive.google.com/drive/folders/1iOlrrISNhz7zdQqr3wQ9GCfABcxrb42D?usp=drive_link)**
+
 | Entregable | Dónde |
 |---|---|
 | Proyecto completo de Unity + historial de commits | Este repositorio (ver [Historial de avance](#historial-de-avance)) |
 | Ejecutable para Windows (funciona sin abrir Unity) | `Builds/Windows/LaFicctEnLlamas.exe` (ver [Ejecutable](#ejecutable-windows)) |
 | README con controles, misiones y requisitos | Este archivo |
-| Video de 2 a 3 minutos con una partida completa | _Enlace al video: (pendiente)_ |
+| Video de 2 a 3 minutos con una partida completa | [Carpeta de Google Drive (video y juego)](https://drive.google.com/drive/folders/1iOlrrISNhz7zdQqr3wQ9GCfABcxrb42D?usp=drive_link) |
 
 ---
 
 ## Ejecutable (Windows)
+
+> 📥 Descarga del juego (y del video): [carpeta de Google Drive](https://drive.google.com/drive/folders/1iOlrrISNhz7zdQqr3wQ9GCfABcxrb42D?usp=drive_link)
 
 1. Descomprimir la carpeta `Builds/Windows/`. Debe quedar junto a `LaFicctEnLlamas.exe` la carpeta `LaFicctEnLlamas_Data/` (sin ella no abre).
 2. Doble clic en `LaFicctEnLlamas.exe`.
